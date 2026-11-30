@@ -654,7 +654,7 @@ html.fx-cards .card:not(.fxin){opacity:0;translate:0 48px;scale:.95;filter:blur(
       const af=g.getExtension("EXT_texture_filter_anisotropic")||g.getExtension("WEBKIT_EXT_texture_filter_anisotropic");
       if(af)g.texParameterf(g.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,g.getParameter(af.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
       ready=true;draw(0)};
-    im.src="img/fx/cine/label.webp";
+    im.src="img/fx/cine/label.webp?v=2";
     function draw(dt){if(!ready)return;T=(T+dt/REV)%1;
       g.viewport(0,0,cv.width,cv.height);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.uniform1f(ut,T+.8);g.drawArrays(g.TRIANGLE_STRIP,0,4)}
     (function loop(now){requestAnimationFrame(loop);const dt=prev?Math.min(50,now-prev):0;prev=now;if(vis&&started)draw(dt)})(0);
