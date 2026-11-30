@@ -537,34 +537,125 @@ html.fx-cards .card:not(.fxin){opacity:0;translate:0 48px;scale:.95;filter:blur(
 </header>
 
 <main id="top">
-<section class="bnr" id="bnr" aria-label="عروض مميزة" hidden><div class="bn-vp"><div class="bn-track" id="bnTrack"></div>
-  <button class="bn-ar pv" id="bnPrev" aria-label="السابق">›</button><button class="bn-ar nx" id="bnNext" aria-label="التالي">‹</button><div class="bn-dots" id="bnDots"></div></div></section>
-<section class="hero">
-  <canvas id="embers"></canvas>
-  <div class="wrap hgrid">
-    <div>
-      <span class="pill rv"><span class="st">★★★★★</span> <span id="rateTxt"></span></span>
-      <h1 class="rv" id="heroTitle"></h1>
-      <p class="sub rv" id="heroSub"></p>
-      <div class="ctas rv">
-        <a href="#shop" class="btn red">تسوّق الحين
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg></a>
-        <button class="btn ghost" data-calc>🧮 احسب سعراتك مجانًا</button>
+<style>
+/* ===== الواجهة المتحركة: فيديو خفيف يشتغل لوحده (بدون سكرول) ===== */
+.cine{position:relative;height:calc(100svh - 64px);min-height:560px;max-height:920px;overflow:hidden;background:#08080a;isolation:isolate;color:#f4f1ea}
+.cn-vid{position:absolute;top:0;left:0;object-fit:fill;will-change:transform;opacity:1;transition:opacity .25s;
+ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
+.cn-vid.off{opacity:0}
+.cine .cn-shade{position:absolute;inset:0;pointer-events:none;background:
+ linear-gradient(270deg,rgba(8,8,10,.94) 0%,rgba(8,8,10,.6) 30%,rgba(8,8,10,0) 56%),
+ linear-gradient(0deg,rgba(8,8,10,.9) 0%,rgba(8,8,10,0) 24%),
+ radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.5))}
+.cn-in{position:absolute;z-index:3;inset-inline-start:max(5vw,calc((100vw - 1200px)/2));top:50%;transform:translateY(-50%);width:min(470px,88vw)}
+.cn-panels{position:relative;min-height:300px}
+.cn-p{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(22px);transition:opacity .35s ease,transform .35s ease;pointer-events:none}
+.cn-p.on{opacity:1;transform:none;pointer-events:auto;transition:opacity .7s cubic-bezier(.2,.8,.2,1) .3s,transform .7s cubic-bezier(.2,.8,.2,1) .3s}
+.cn-p.out{transform:translateY(-22px)}
+.cn-k{display:inline-flex;align-items:center;gap:9px;font-family:Cairo;font-weight:700;font-size:.85rem;color:#ffdc8f;padding:.4em 1em;border:1px solid rgba(231,184,79,.35);border-radius:999px;background:rgba(231,184,79,.08);margin-bottom:18px}
+.cn-k i{width:7px;height:7px;border-radius:50%;background:#38d6ec;box-shadow:0 0 12px #38d6ec}
+.cn-p h1,.cn-p h2{font-family:Cairo;font-weight:900;line-height:1.12;font-size:clamp(2.3rem,5.4vw,4.4rem);margin:0 0 14px;color:#fff}
+.cn-g{background:linear-gradient(100deg,#9c7424,#ffdc8f 35%,#e7b84f 55%,#fff3cf 70%,#9c7424);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cnShine 5s linear infinite}
+@keyframes cnShine{to{background-position:-200% 0}}
+.cn-p p{color:#d7d2c8;font-size:clamp(1rem,1.4vw,1.12rem);margin:0;max-width:450px}
+.cn-specs{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.cn-specs div{padding:12px 16px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(20,20,24,.6)}
+.cn-specs b{display:block;font-family:Cairo;font-size:1.45rem;font-weight:900;color:#ffdc8f;line-height:1.2}
+.cn-specs span{font-size:.8rem;color:#a7a29a}
+.cn-save{display:inline-block;background:#d8262f;color:#fff;font-family:Cairo;font-weight:800;padding:.25em .9em;border-radius:8px;font-size:.9rem;transform:rotate(-2deg);margin-bottom:10px}
+.cn-price{display:flex;align-items:baseline;gap:14px;margin:4px 0 0}
+.cn-price b{font-family:Cairo;font-weight:900;font-size:clamp(3.2rem,6.4vw,5.2rem);line-height:1}
+.cn-price s{color:#a7a29a;font-size:1.3rem}
+.cn-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.cn-ctas .btn.ghost{color:#f4f1ea;border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.05)}
+.cn-dots{display:flex;gap:8px;margin-top:26px}
+.cn-dots button{width:46px;height:4px;border-radius:4px;background:rgba(255,255,255,.16);position:relative;overflow:hidden;padding:0;border:0;cursor:pointer}
+.cn-dots button i{position:absolute;inset:0;background:#e7b84f;transform:scaleX(0);transform-origin:right}
+.cn-dots button.on i{animation:cnBar var(--d,5s) linear forwards}
+.cn-dots button.done i{transform:scaleX(1)}
+@keyframes cnBar{to{transform:scaleX(1)}}
+@media(max-width:760px){
+ .cine{height:calc(100svh - 58px);min-height:620px}
+ .cine .cn-shade{background:linear-gradient(0deg,#08080a 0%,#08080a 30%,rgba(8,8,10,.75) 44%,rgba(8,8,10,0) 60%),radial-gradient(120% 90% at 50% 35%,transparent 50%,rgba(0,0,0,.5))}
+ .cn-in{top:auto;bottom:22px;transform:none;inset-inline:6vw;width:auto}
+ .cn-panels{min-height:235px}
+ .cn-p h1,.cn-p h2{font-size:2.05rem}
+ .cn-specs div{padding:9px 12px}.cn-specs b{font-size:1.2rem}
+ .cn-dots{margin-top:14px;justify-content:center}
+ .cn-ctas .btn{flex:1}
+ body.cn-vis .fab{opacity:0;pointer-events:none;transform:scale(.5);transition:.3s}
+}
+</style>
+<section class="cine" id="cine" aria-label="بيف بروتين آيزوليت">
+  <video class="cn-vid" id="cnA" muted playsinline preload="auto" poster="img/fx/cine/poster.webp" src="img/fx/cine/intro.mp4" aria-hidden="true"></video>
+  <video class="cn-vid off" id="cnB" muted playsinline loop preload="none" src="img/fx/cine/loop.mp4" aria-hidden="true"></video>
+  <div class="cn-shade"></div>
+  <div class="cn-in">
+    <div class="cn-panels">
+      <div class="cn-p on">
+        <span class="cn-k"><i></i>المدينة المنورة • أصلي ١٠٠٪</span>
+        <h1>وقود عضلاتك…<br><span class="cn-g">بسعر يرضيك</span></h1>
+        <p>بروتين، كرياتين، بري ورك أوت وحرق دهون أصلية ١٠٠٪ — ومعها نصيحة صادقة تختار فيها اللي يناسب هدفك.</p>
       </div>
-      <div class="stats rv">
-        <div><b>١٠٠٪</b><span>منتجات أصلية</span></div>
-        <div><b id="stRate">4.9</b><span>تقييم قوقل</span></div>
-        <div><b>مجانًا</b><span>عينات وتجربة</span></div>
-        <div id="stDel"></div>
+      <div class="cn-p">
+        <span class="cn-k"><i></i>Red Rex • Big Ramy Labs</span>
+        <h2>بيف بروتين <span class="cn-g">آيزوليت</span></h2>
+        <p>بروتين لحم معزول بتركيز عالي، قليل الدهون والسكر، يذوب بسرعة وطعمه خفيف.</p>
+        <div class="cn-specs"><div><b>٢٤ جم</b><span>بروتين بالحصة</span></div><div><b>٦٠</b><span>حصة</span></div><div><b>٨</b><span>نكهات</span></div></div>
+      </div>
+      <div class="cn-p">
+        <span class="cn-save">وفّر ١٠٠ <i class="sar" aria-label="ريال"></i></span>
+        <h2>الأكثر طلبًا عندنا</h2>
+        <div class="cn-price"><b class="cn-g">٢٠٥<i class="sar" aria-label="ريال"></i></b><s>٣٠٥</s></div>
       </div>
     </div>
-    <div class="stage rv">
-      <div class="glow"></div><div class="ring"></div><div class="ring r2"></div>
-      <div class="hero-img"><img id="heroImg" alt=""></div>
-      <div class="tag t1" id="tag1"></div>
+    <div class="cn-ctas">
+      <a href="#shop" class="btn red">تسوّق الحين
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg></a>
+      <button class="btn ghost" data-calc>🧮 احسب سعراتك مجانًا</button>
     </div>
+    <div class="cn-dots" id="cnDots"><button aria-label="١"><i></i></button><button aria-label="٢"><i></i></button><button aria-label="٣"><i></i></button></div>
   </div>
 </section>
+<script>
+(()=>{
+  /* مكان العلبة أفقيًا في كل لقطة من المقدمة، عشان نخليها دايم بالنص في الجوال */
+  const TX=[0.14, 0.155, 0.169, 0.182, 0.195, 0.203, 0.215, 0.227, 0.238, 0.253, 0.263, 0.274, 0.284, 0.295, 0.305, 0.31, 0.32, 0.33, 0.339, 0.347, 0.355, 0.365, 0.374, 0.38, 0.388, 0.393, 0.399, 0.405, 0.41, 0.417, 0.423, 0.429, 0.434, 0.439, 0.443, 0.446, 0.45, 0.455, 0.459, 0.463, 0.466, 0.469, 0.472, 0.475, 0.477, 0.479, 0.48, 0.483, 0.484, 0.485, 0.486, 0.487, 0.488, 0.49, 0.49, 0.49, 0.491, 0.491, 0.492, 0.492, 0.491, 0.492, 0.491, 0.49, 0.49, 0.49, 0.49, 0.49, 0.49, 0.49, 0.489, 0.488, 0.488, 0.488, 0.488, 0.489, 0.489, 0.49, 0.489, 0.489, 0.488],IW=832,IH=480,SPD=16*1.4;
+  const sec=document.getElementById("cine"),A=document.getElementById("cnA"),B=document.getElementById("cnB");
+  let live=A,vis=true,last="";
+  function place(){
+    const W=sec.clientWidth,H=sec.clientHeight,mob=innerWidth<760;
+    const tx=live===A?TX[Math.min(TX.length-1,Math.round((A.currentTime||0)*SPD))]:TX[TX.length-1];
+    let r,x,y;
+    if(mob){r=Math.max(W/IW,H*.62/IH);const w=IW*r;x=Math.min(0,Math.max(W-w,.5*W-tx*w));y=H*.03}
+    else{r=H*1.02/IH;const w=IW*r;x=Math.min(0,.33*W-tx*w);y=(H-IH*r)/2}
+    const s=`width:${IW*r}px;height:${IH*r}px;transform:translate3d(${x|0}px,${y|0}px,0)`;
+    if(s!==last){last=s;A.style.cssText=s;B.style.cssText=s}
+  }
+  function loop(){if(vis)place();requestAnimationFrame(loop)}
+  addEventListener("resize",place);place();requestAnimationFrame(loop);
+  /* المقدمة مرة وحدة، بعدها حلقة ناعمة حول العلبة بدون توقف */
+  A.addEventListener("loadeddata",()=>{B.preload="auto";B.load()},{once:true});
+  A.addEventListener("ended",()=>{B.currentTime=0;B.play().then(()=>{B.classList.remove("off");live=B;setTimeout(()=>A.classList.add("off"),60)}).catch(()=>{})});
+  let started=false;const tryPlay=v=>{if(!started)return;const p=v.play();if(p)p.catch(()=>{})};
+  new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;document.body.classList.toggle("cn-vis",e.intersectionRatio>.35);
+    if(vis)tryPlay(live);else live.pause()}),{threshold:[0,.35,.6]}).observe(sec);
+
+  /* النصوص تتبدل لوحدها */
+  const P=[...sec.querySelectorAll(".cn-p")],D=[...sec.querySelectorAll("#cnDots button")],DUR=[4800,4600,5200];let cur=0,tm;
+  function show(n){P.forEach((p,i)=>{const was=p.classList.contains("on");p.classList.toggle("on",i===n);p.classList.toggle("out",i!==n&&was);if(i===n)p.classList.remove("out")});
+    D.forEach((d,i)=>{d.classList.toggle("on",i===n);d.classList.toggle("done",i<n);d.style.setProperty("--d",DUR[i]+"ms");if(i===n){const x=d.firstChild;x.style.animation="none";x.offsetWidth;x.style.animation=""}});
+    cur=n;clearTimeout(tm);tm=setTimeout(()=>show((cur+1)%P.length),DUR[n])}
+  D.forEach((d,i)=>d.addEventListener("click",()=>show(i)));
+  function start(){started=true;tryPlay(live);show(0)}
+  if(document.documentElement.classList.contains("fx-intro"))document.addEventListener("fx:introdone",start,{once:true});else start();
+})();
+</script>
+
+<div hidden aria-hidden="true"><canvas id="embers"></canvas><span id="rateTxt"></span><h1 id="heroTitle"></h1><p id="heroSub"></p><b id="stRate"></b><div id="stDel"></div><div><img id="heroImg" alt=""></div><div id="tag1"></div></div>
+<section class="bnr" id="bnr" aria-label="عروض مميزة" hidden><div class="bn-vp"><div class="bn-track" id="bnTrack"></div>
+  <button class="bn-ar pv" id="bnPrev" aria-label="السابق">›</button><button class="bn-ar nx" id="bnNext" aria-label="التالي">‹</button><div class="bn-dots" id="bnDots"></div></div></section>
+
 
 <section id="offers" style="padding-top:2rem">
   <div class="wrap">
@@ -1396,7 +1487,7 @@ let hi=0;
 function heroShow(){const p=heroList[hi%heroList.length];if(!p)return;const im=$("#heroImg");im.parentElement.style.opacity=0;
   setTimeout(()=>{im.src=p.image;im.alt=p.name;im.parentElement.style.opacity=1;
   $("#tag1").innerHTML=`<small>${esc(p.name)}</small><span class="pr">${num(p.price)}${sar}</span>${p.old_price>p.price?`<s class="was" style="font-size:.95rem">${num(p.old_price)}</s>`:""}`;},300);hi++;}
-heroShow();setInterval(heroShow,4200);
+if($("#heroImg").offsetParent){heroShow();setInterval(heroShow,4200);}
 $("#heroImg").parentElement.onclick=()=>openP(heroList[(hi-1)%heroList.length].id);$("#heroImg").parentElement.style.cursor="pointer";
 
 /* العروض */
@@ -1464,7 +1555,7 @@ render();
 (function(){const BN=((Array.isArray(S.banners)&&S.banners.length?S.banners:PS_BANNERS).filter(b=>b&&b.on!==false&&b.img&&D.products.some(p=>p.id===b.id&&p.in_stock!==false))).slice(0,6);
  if(!BN.length)return;const sec=$("#bnr");sec.hidden=false;
  $("#bnTrack").innerHTML=BN.map((b,i)=>{const p=D.products.find(x=>x.id===b.id),o=off(p);return `<div class="bn-s${i?"":" on"}" data-id="${p.id}" style="--bc:${/^#[0-9a-f]{3,8}$/i.test(b.c)?b.c:"#e7b84f"}" role="group" aria-label="${esc(p.name)}">
-   <img src="${esc(/^img\/bn\//.test(b.img)?b.img+"?v=2":b.img)}" alt="${esc(p.name)}" draggable="false" decoding="async" ${i?'loading="lazy"':'fetchpriority="high"'}>
+   <img src="${esc(/^img\/bn\//.test(b.img)?b.img+"?v=2":b.img)}" alt="${esc(p.name)}" draggable="false" decoding="async" loading="lazy">
    <div class="bn-t"><span class="bn-tag">${esc(b.tag||"")}${o?` • خصم ${num(o)}٪`:""}</span><h2>${esc(b.h||"")} <em>${esc(b.em||"")}</em></h2><p>${esc(b.p||"")}${p.short?` • ${esc(p.short)}`:""}</p>
    <div class="bn-buy"><span class="bp">${num(minPrice(p))}${sar}${o?`<s>${num(p.old_price)}</s>`:""}</span><span class="btn">اطلبه الحين ←</span></div></div></div>`;}).join("");
  $("#bnDots").innerHTML=BN.map((b,i)=>`<button aria-label="بانر ${i+1}" class="${i?"":"on"}"></button>`).join("");
@@ -1848,7 +1939,7 @@ document.querySelectorAll(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%4)
 const cv=$("#embers"),cx=cv.getContext("2d");let W,H,ps=[];
 function rs(){W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio;}rs();addEventListener("resize",rs);
 for(let i=0;i<70;i++)ps.push({x:Math.random(),y:Math.random(),r:Math.random()*2+.6,v:Math.random()*.0012+.0004,s:Math.random()*6,g:Math.random()<.3});
-(function loop(t){cx.clearRect(0,0,W,H);for(const p of ps){p.y-=p.v;if(p.y<-.05){p.y=1.05;p.x=Math.random();}
+if(cv.offsetParent)(function loop(t){cx.clearRect(0,0,W,H);for(const p of ps){p.y-=p.v;if(p.y<-.05){p.y=1.05;p.x=Math.random();}
   const x=(p.x+Math.sin(t/1600+p.s)*.015)*W,y=p.y*H,a=Math.min(1,p.y*1.4)*.85;
   cx.beginPath();cx.arc(x,y,p.r*devicePixelRatio,0,7);cx.fillStyle=p.g?`rgba(60,220,240,${a})`:`rgba(240,190,90,${a})`;cx.shadowBlur=12;cx.shadowColor=cx.fillStyle;cx.fill();}
   if(!matchMedia("(prefers-reduced-motion:reduce)").matches)requestAnimationFrame(loop);})(0);
