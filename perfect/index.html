@@ -548,8 +548,8 @@ html.fx-cards .card:not(.fxin){opacity:0;translate:0 48px;scale:.95;filter:blur(
  linear-gradient(0deg,rgba(8,8,10,.9) 0%,rgba(8,8,10,0) 24%),
  radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.5))}
 .cn-in{position:absolute;z-index:3;inset-inline-start:max(5vw,calc((100vw - 1200px)/2));top:50%;transform:translateY(-50%);width:min(470px,88vw)}
-.cn-panels{position:relative;min-height:300px}
-.cn-p{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(22px);transition:opacity .35s ease,transform .35s ease;pointer-events:none}
+.cn-panels{display:grid;margin-bottom:18px}
+.cn-p{grid-area:1/1;align-self:end;opacity:0;transform:translateY(22px);transition:opacity .35s ease,transform .35s ease;pointer-events:none}
 .cn-p.on{opacity:1;transform:none;pointer-events:auto;transition:opacity .7s cubic-bezier(.2,.8,.2,1) .3s,transform .7s cubic-bezier(.2,.8,.2,1) .3s}
 .cn-p.out{transform:translateY(-22px)}
 .cn-k{display:inline-flex;align-items:center;gap:9px;font-family:Cairo;font-weight:700;font-size:.85rem;color:#ffdc8f;padding:.4em 1em;border:1px solid rgba(231,184,79,.35);border-radius:999px;background:rgba(231,184,79,.08);margin-bottom:18px}
@@ -566,7 +566,7 @@ html.fx-cards .card:not(.fxin){opacity:0;translate:0 48px;scale:.95;filter:blur(
 .cn-price{display:flex;align-items:baseline;gap:14px;margin:4px 0 0}
 .cn-price b{font-family:Cairo;font-weight:900;font-size:clamp(3.2rem,6.4vw,5.2rem);line-height:1}
 .cn-price s{color:#a7a29a;font-size:1.3rem}
-.cn-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.cn-ctas{display:flex;gap:10px;flex-wrap:wrap}
 .cn-ctas .btn.ghost{color:#f4f1ea;border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.05)}
 .cn-dots{display:flex;gap:8px;margin-top:26px}
 .cn-dots button{width:46px;height:4px;border-radius:4px;background:rgba(255,255,255,.16);position:relative;overflow:hidden;padding:0;border:0;cursor:pointer}
@@ -578,7 +578,6 @@ html.fx-cards .card:not(.fxin){opacity:0;translate:0 48px;scale:.95;filter:blur(
  .cine{height:calc(100svh - 58px);min-height:620px}
  .cine .cn-shade{background:linear-gradient(0deg,#08080a 0%,#08080a 30%,rgba(8,8,10,.75) 44%,rgba(8,8,10,0) 60%),radial-gradient(120% 90% at 50% 35%,transparent 50%,rgba(0,0,0,.5))}
  .cn-in{top:auto;bottom:22px;transform:none;inset-inline:6vw;width:auto}
- .cn-panels{min-height:235px}
  .cn-p h1,.cn-p h2{font-size:2.05rem}
  .cn-specs div{padding:9px 12px}.cn-specs b{font-size:1.2rem}
  .cn-dots{margin-top:14px;justify-content:center}
