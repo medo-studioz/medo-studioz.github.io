@@ -1519,7 +1519,7 @@ const catName=id=>(D.categories.find(c=>c.id===id)||{}).name||"";
 const visible=D.products.filter(p=>p.image!==undefined);
 
 /* نصوص عامة */
-document.title=`${S.store_name} | ${S.store_name_ar}`;
+/* العنوان ثابت في <title> لأجل قوقل (مكملات غذائية في المدينة المنورة) */
 $("#annTrack").innerHTML=Array(6).fill(`<span>${esc(S.announcement)}</span>`).join("");
 if(!S.announcement)$("#ann").remove();
 const words=esc(S.hero_title).split(" ");
