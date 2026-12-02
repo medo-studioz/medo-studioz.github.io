@@ -214,6 +214,9 @@ footer .f{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;ali
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;background:var(--card);border-radius:12px;padding:.3rem;border:1px solid var(--line)}
 .seg button{padding:.55rem;border-radius:9px;font-weight:700;color:var(--mut)}
 .seg button.on{background:var(--red);color:var(--ink)}
+.seg button:disabled{opacity:.45;cursor:not-allowed}
+.seg button small{display:block;font-size:.68rem;font-weight:600;margin-top:.1rem}
+.pnote{font-size:.82rem;line-height:1.6;color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:.6rem .8rem;margin:.5rem 0}
 .modal{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:1rem;pointer-events:none}
 .modal .box{pointer-events:auto;width:min(980px,100%);max-height:92svh;overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:26px;display:grid;grid-template-columns:1fr 1fr;transform:translateY(30px) scale(.96);opacity:0;transition:.4s cubic-bezier(.2,.8,.2,1)}
 .modal.on .box{transform:none;opacity:1}
@@ -820,13 +823,14 @@ html.fx-cards .card:not(.fxin){opacity:0;translate:0 48px;scale:.95;filter:blur(
     <label class="tg ptg" id="ptsRow"><input type="checkbox" id="usePts"><span></span><b id="ptsTxt"></b></label>
     <div class="loginhint" id="loginHint"></div>
     <div class="sums" id="sums"></div>
-    <div class="seg" id="method"><button class="on" data-m="استلام من المحل">استلام من المحل</button><button data-m="توصيل">توصيل</button></div>
+    <div class="seg" id="method"><button class="on" data-m="استلام من المحل">استلام من الفرع</button><button data-m="توصيل" id="delBtn" disabled>توصيل<small>غير متوفر حاليًا</small></button></div>
+    <div class="pnote" id="payNote">💳 الدفع أونلاين قريبًا بإذن الله. حاليًا تحجز طلبك على الواتساب، وتستلمه وتدفع في الفرع.</div>
     <div class="seg" id="payWay"><button class="on" data-p="cod">الدفع عند الاستلام</button><button data-p="online">ادفع الحين أونلاين</button></div>
     <div class="paylogos" id="payLogos">مدى • فيزا • ماستركارد • أبل باي • STC Pay</div>
     <input class="fld" id="cName" placeholder="اسمك">
     <input class="fld" id="cPhone" placeholder="رقم جوالك" inputmode="tel" dir="ltr" style="text-align:right">
     <input class="fld" id="cNote" placeholder="ملاحظة (اختياري)">
-    <button class="btn red" id="send" style="width:100%">أرسل الطلب واتساب</button>
+    <button class="btn red" id="send" style="width:100%">احجز طلبك عبر واتساب</button>
   </div>
 </aside>
 <aside class="drawer" id="accD" aria-label="حسابي">
@@ -1474,6 +1478,10 @@ const $=s=>document.querySelector(s);
 let D={settings:{},categories:[],products:[]};
 try{D=await PSData.load();}catch(e){console.error(e);D={settings:PS_SEED.settings,categories:PS_SEED.categories,products:PS_SEED.products};}
 const S=D.settings;
+/* حاليًا: استلام من الفرع فقط، والدفع في الفرع. التوصيل والدفع أونلاين يرجعون بتفعيل delivery_enabled و online_pay_live */
+const DELIVERY_ON=S.delivery_enabled==="true",ONLINE_PAY_LIVE=S.online_pay_live==="true";
+if(!DELIVERY_ON){S.delivery_fee="0";S.free_delivery_min="0";S.delivery_note="استلام من الفرع فقط — التوصيل غير متوفر حاليًا";}
+if(!ONLINE_PAY_LIVE)S.pay_enabled="false";
 const wa=(t)=>`https://wa.me/${S.whatsapp}${t?`?text=${encodeURIComponent(t)}`:""}`;
 const catName=id=>(D.categories.find(c=>c.id===id)||{}).name||"";
 const visible=D.products.filter(p=>p.image!==undefined);
@@ -1704,7 +1712,7 @@ function drawCart(){let n=0;const rows=cart.map((c,i)=>{const p=D.products.find(
   $("#loginHint").innerHTML=!ptsOn?"":ME?(k.earn?`🎁 بتكسب <b style="color:var(--gold)">${num(k.earn)}</b> نقطة لما تستلم هالطلب`:""):`🎁 <a data-login>سجّل دخولك</a> واكسب ${num(k.earn)} نقطة من هالطلب`;
   $("#sums").innerHTML=`<div><span>المجموع</span><span>${num(k.sub)}${sar}</span></div>${k.disc?`<div class="dc"><span>خصم الكود ${esc(CP.code)}</span><span>−${num(k.disc)}${sar}</span></div>`:""}${k.pd?`<div class="dc"><span>خصم النقاط</span><span>−${num(k.pd)}${sar}</span></div>`:""}${method==="توصيل"?`<div class="${k.fee?"":"dc"}"><span>التوصيل داخل المدينة</span><span>${k.fee?num(k.fee)+sar:"مجاني 🎉"}</span></div>`:""}<div class="tt"><span>الإجمالي</span><b>${num(k.total)}${sar}</b></div>`;
   $("#payWay").style.display=payOn&&codOn?"":"none";$("#payLogos").style.display=payWay==="online"?"block":"none";
-  $("#send").textContent=payWay==="online"?`ادفع ${num(k.total)} ريال`:"أرسل الطلب واتساب";
+  $("#send").textContent=payWay==="online"?`ادفع ${num(k.total)} ريال`:"احجز طلبك عبر واتساب";
   return k.total;}
 $("#items").onclick=async e=>{const b=e.target.closest("[data-i]");if(!b)return;const c=cart[b.dataset.i];c.q+=+b.dataset.d;if(c.q<1)cart.splice(b.dataset.i,1);saveCart();if(CP.code)await applyCp(true);drawCart();};
 function openCart(){drawCart();$("#drawer").classList.add("on");ov.classList.add("on");}
@@ -1718,7 +1726,9 @@ async function applyCp(silent){const code=$("#cpCode").value.trim().toUpperCase(
   else{CP={code:"",disc:0};m.textContent=psErr(r.error);m.className="cpmsg bad";}
   if(!silent)drawCart();}
 $("#cpApply").onclick=()=>applyCp();$("#cpCode").onkeydown=e=>{if(e.key==="Enter")applyCp();};
-$("#method").onclick=e=>{const b=e.target.closest("button");if(!b)return;method=b.dataset.m;$("#method").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));drawCart();};
+if(DELIVERY_ON){$("#delBtn").disabled=false;$("#delBtn").innerHTML="توصيل";}
+if(ONLINE_PAY_LIVE||DELIVERY_ON)$("#payNote").remove();
+$("#method").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return toast&&b&&b.disabled?toast("التوصيل غير متوفر حاليًا، الاستلام من الفرع فقط"):void 0;method=b.dataset.m;$("#method").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));drawCart();};
 $("#payWay").onclick=e=>{const b=e.target.closest("button");if(!b)return;payWay=b.dataset.p;$("#payWay").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));drawCart();};
 if(!codOn){payWay="online";}
 $("#send").onclick=async()=>{const name=$("#cName").value.trim(),ph=$("#cPhone").value.trim(),note=$("#cNote").value.trim(),b=$("#send");
@@ -1732,7 +1742,7 @@ $("#send").onclick=async()=>{const name=$("#cName").value.trim(),ph=$("#cPhone")
     if(payWay==="online"&&r.total>=1){b.disabled=false;b.textContent=bt;openPay(r,{name,ph,note});return;}
     if(r.delivery_fee===undefined){r.delivery_fee=k.fee;r.total=+r.total+k.fee;}
     const lines=r.items.map((it,i)=>`${i+1}) ${it.name}${it.flavor?` – ${it.flavor}`:""} × ${it.qty} = ${it.price*it.qty} ريال`).join("\n");
-    const msg=`السلام عليكم، أبغى أطلب من ${S.store_name} 👋\nرقم الطلب: ${r.id}\n\n${lines}\n\nالمجموع: ${r.subtotal} ريال${r.discount>0?`\nخصم الكود (${CP.code}): −${r.discount} ريال`:""}${r.points_discount>0?`\nخصم النقاط: −${r.points_discount} ريال`:""}${method==="توصيل"?`\nالتوصيل: ${+r.delivery_fee>0?r.delivery_fee+" ريال":"مجاني"}`:""}\nالإجمالي: ${r.total} ريال\nالدفع: ${payWay==="online"?"مدفوع":"عند الاستلام"}\nالطريقة: ${method}\nالاسم: ${name}${ph?`\nالجوال: ${ph}`:""}${note?`\n${method==="توصيل"?"العنوان":"ملاحظة"}: ${note}`:""}`;
+    const msg=`السلام عليكم، أبغى أطلب من ${S.store_name} 👋\nرقم الطلب: ${r.id}\n\n${lines}\n\nالمجموع: ${r.subtotal} ريال${r.discount>0?`\nخصم الكود (${CP.code}): −${r.discount} ريال`:""}${r.points_discount>0?`\nخصم النقاط: −${r.points_discount} ريال`:""}${method==="توصيل"?`\nالتوصيل: ${+r.delivery_fee>0?r.delivery_fee+" ريال":"مجاني"}`:""}\nالإجمالي: ${r.total} ريال\nالدفع: ${payWay==="online"?"مدفوع":"في الفرع عند الاستلام"}\nالطريقة: ${method}\nالاسم: ${name}${ph?`\nالجوال: ${ph}`:""}${note?`\n${method==="توصيل"?"العنوان":"ملاحظة"}: ${note}`:""}`;
     if(w)w.location.href=wa(msg);else location.href=wa(msg);
     cart=[];CP={code:"",disc:0};$("#cpCode").value="";$("#cpMsg").textContent="";saveCart();drawCart();closeAll();toast(`تم تسجيل طلبك ${r.id} ✓`);}
   catch(e){if(w)w.close();toast(psErr(e));$("#cpMsg").textContent=psErr(e);$("#cpMsg").className="cpmsg bad";}
