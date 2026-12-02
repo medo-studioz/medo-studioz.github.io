@@ -145,8 +145,24 @@ def head(title, desc, canon, image, ld):
 <a class="btn gh" href="/#shop">كل المنتجات</a></div></header>
 <main class="wrap">"""
 
+def tracker():
+    page = open(os.path.join(ROOT, "index.html"), encoding="utf8").read()
+    url = re.search(r'SUPABASE_URL:\s*"([^"]+)"', page).group(1)
+    key = re.search(r'SUPABASE_ANON_KEY:\s*"([^"]+)"', page).group(1)
+    return ("<script>(function(){try{if(/bot|crawl|spider|headless/i.test(navigator.userAgent)||localStorage.getItem('ps_notrack')==='1')return;"
+      "var v=localStorage.getItem('ps_vid');if(!v){v=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-6);localStorage.setItem('ps_vid',v)}"
+      "var h='';try{h=document.referrer?new URL(document.referrer).hostname:''}catch(e){}"
+      "var m=[['google','google'],['bing','bing'],['instagram','instagram'],['snapchat','snapchat'],['tiktok','tiktok'],['facebook','facebook'],['whatsapp','whatsapp'],['t.co','x']].filter(function(x){return h.indexOf(x[0])>-1})[0];"
+      "var src=h&&h!==location.hostname?(m?m[1]:h.slice(0,40)):null,d=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'m':'d',"
+      "K=%s,U=%s,b=function(ev,pid,o){var x={ev:ev,pid:pid||null,sid:v,dev:d,path:location.pathname.slice(0,200)};for(var k in o)x[k]=o[k];"
+      "fetch(U+'/rest/v1/ps_events',{method:'POST',keepalive:true,headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(x)}).catch(function(){})};"
+      "var f=!sessionStorage.getItem('ps_vs');sessionStorage.setItem('ps_vs','1');if(f)b('visit',null,{src:src});"
+      "var pe=document.getElementById('pspid'),pid=pe?pe.title:null;if(pid)b('product',pid,{});"
+      "document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;var u=a.getAttribute('href');"
+      "if(/wa\\.me/.test(u))b('wa',pid,{});else if(/^tel:/.test(u))b('call',null,{});else if(/maps/.test(u))b('map',null,{});},true)}catch(e){}})();</script>") % (json.dumps(key), json.dumps(url))
+
 def foot(S, cats_links):
-    return f"""</main>
+    return f"""</main>{tracker()}
 <script>document.querySelectorAll(".thumbs img").forEach(t=>t.onclick=()=>{{const m=document.querySelector(".gal>img");const s=m.src;m.src=t.src;t.src=s;}});</script>
 <footer><div class="wrap">
 <nav class="cats" aria-label="الأقسام">{cats_links}</nav>
@@ -249,7 +265,7 @@ def build(data):
                 + [{"@type": "ListItem", "position": 3 if cat else 2, "name": name, "item": url}]}]
         crumbs = f'<nav class="crumbs"><a href="/">الرئيسية</a> ‹ ' + (f'<a href="/c/{e(cslug[cat["id"]])}/">{e(cat["name"])}</a> ‹ ' if cat else "") + f'<span>{e(name)}</span></nav>'
         thumbs = ('<div class="thumbs">' + "".join(f'<img src="{e(x)}" alt="{e(name)} صورة {ar(i+1)}" loading="lazy">' for i, x in enumerate(imgs[1:])) + "</div>") if len(imgs) > 1 else ""
-        body = f"""{crumbs}
+        body = f"""<i hidden id="pspid" title="{e(p["id"])}"></i>{crumbs}
 <section class="prod">
  <div class="gal"><img src="{e(imgs[0])}" alt="{e(name)} – بيرفكت سبلمنت {CITY}" fetchpriority="high">{thumbs}</div>
  <div>
