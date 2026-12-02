@@ -571,7 +571,7 @@ html.fx-cards .card:not(.fxin){opacity:0;translate:0 48px;scale:.95;filter:blur(
 /* ===== الواجهة المتحركة: العلبة تلف ٣٦٠ لفات كاملة (رسم مباشر WebGL — خفيف وحاد) ===== */
 .cine{position:relative;height:calc(100svh - 64px);min-height:560px;max-height:920px;overflow:hidden;background:#08080a;isolation:isolate;color:#f4f1ea}
 .cn-stage{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
-.cn-stage>img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.cn-stage>img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}.cn-stage.edge>img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%);mask-image:linear-gradient(90deg,transparent,#000 9%)}
 .cn-stage canvas{position:absolute;left:9.375%;top:25.347%;width:20.66%;height:43.403%}
 .cn-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
 .cine .cn-shade{position:absolute;inset:0;pointer-events:none;background:
@@ -654,7 +654,7 @@ html.fx-cards .card:not(.fxin){opacity:0;translate:0 48px;scale:.95;filter:blur(
   let vis=true,started=false;
   /* مكان الصورة: العلبة يسار والكلام يمين في الكمبيوتر، وفوق بالنص في الجوال */
   function lay(){const W=sec.clientWidth,H=sec.clientHeight,mob=innerWidth<760;
-    const h=mob?H*.86:H*1.02,w=h*2,x=Math.min(0,(mob?.5:.33)*W-.197*w),y=mob?-H*.06:(H-h)/2;
+    const h=mob?H*.86:H*1.02,w=h*2,cw=Math.min(W,1240),cx=mob?.5*W:(W-cw)/2+.3*cw,x=mob?Math.min(0,cx-.197*w):cx-.197*w,y=mob?-H*.06:(H-h)/2;stg.classList.toggle("edge",x>0);
     stg.style.width=w+"px";stg.style.height=h+"px";stg.style.transform=`translate3d(${x|0}px,${y|0}px,0)`;
     const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientHeight*d)}
   addEventListener("resize",lay);lay();
