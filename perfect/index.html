@@ -2,6 +2,10 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>/* أجهزة قديمة ما تدعم WebP: نبدل للصيغة العادية */
+(function(){var t=new Image;t.onerror=function(){window.NOWEBP=1;document.documentElement.className+=" nowebp"};t.src="data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA";
+document.addEventListener("error",function(e){var i=e.target;if(i&&i.tagName==="IMG"&&/\.webp(\?|$)/.test(i.src)&&!i.dataset.fb){i.dataset.fb=1;i.src=i.src.replace(/\.webp(?=\?|$)/,/\/mark\.webp/.test(i.src)?".png":".jpg")}},true)})();</script>
+
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://cdn.jsdelivr.net https://*.moyasar.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.moyasar.com; font-src 'self' data: https://fonts.gstatic.com https://*.moyasar.com; img-src 'self' data: blob: https:; connect-src 'self' https://challenges.cloudflare.com https://sfvttxcivlidsnwvizmc.supabase.co wss://sfvttxcivlidsnwvizmc.supabase.co https://cdn.jsdelivr.net https://*.moyasar.com; frame-src https://www.google.com https://challenges.cloudflare.com https://*.moyasar.com https://*.apple.com; form-action 'self' https://*.moyasar.com; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -155,7 +159,7 @@ section{padding:5rem 0}
 .card .ph{position:relative;aspect-ratio:1;overflow:hidden;cursor:pointer;background:#0f0f12}
 .card .ph img{width:100%;height:100%;object-fit:contain;transition:transform .6s}
 .card:hover .ph img{transform:scale(1.07)}
-.badges{position:absolute;top:10px;inset-inline:10px;display:flex;justify-content:space-between;gap:.4rem;pointer-events:none}
+.badges{position:absolute;top:10px;right:10px;left:10px;display:flex;justify-content:space-between;gap:.4rem;pointer-events:none}
 .bd{background:rgba(11,11,13,.82);backdrop-filter:blur(6px);border:1px solid rgba(231,184,79,.4);color:var(--gold2);font-size:.75rem;font-weight:800;padding:.2rem .6rem;border-radius:8px}
 .bd.off{background:var(--cy);border-color:var(--cy);color:#04161a;margin-inline-start:auto}
 .card .bd2{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.6);font-family:Cairo;font-weight:900;font-size:1.2rem}
@@ -496,7 +500,7 @@ html.fx-lite .fxI-man,html.fx-lite .fxI-name,html.fx-lite .fxI-smoke,html.fx-lit
 .fxI-lite b{font:900 clamp(1.3rem,5vw,2.4rem) Cairo,system-ui,sans-serif;letter-spacing:.14em;direction:ltr;color:#e7b84f;opacity:0}
 
 /* ---------- جدار الجرافيتي (عمق) ---------- */
-.fxwall{position:fixed;left:0;right:0;top:0;z-index:-1;pointer-events:none;background:url(img/fx/wall.webp) center top/max(100%,1280px) auto repeat-y;opacity:.3;will-change:transform;-webkit-mask:linear-gradient(#000 0,#000 100%);display:none}
+.fxwall{position:fixed;left:0;right:0;top:0;z-index:-1;pointer-events:none;background:url(img/fx/wall.webp) center top/max(100%,1280px) auto repeat-y;opacity:.3;will-change:transform;-webkit-mask:linear-gradient(#000 0,#000 100%);display:none}.nowebp .fxwall{background-image:url(img/fx/wall.jpg)}
 html.fx-ready:not([data-theme=light]) .fxwall{display:block}
 html.fx-lite .fxwall{display:none!important}
 
@@ -574,7 +578,7 @@ html.fx-cards .card:not(.fxin){opacity:0;translate:0 48px;scale:.95;filter:blur(
  linear-gradient(270deg,rgba(8,8,10,.94) 0%,rgba(8,8,10,.6) 30%,rgba(8,8,10,0) 56%),
  linear-gradient(0deg,rgba(8,8,10,.9) 0%,rgba(8,8,10,0) 24%),
  radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.5))}
-.cn-in{position:absolute;z-index:3;inset-inline-start:max(5vw,calc((100vw - 1200px)/2));top:50%;transform:translateY(-50%);width:min(470px,88vw)}
+.cn-in{position:absolute;z-index:3;right:max(5vw,calc((100vw - 1200px)/2));top:50%;transform:translateY(-50%);width:min(470px,88vw)}
 .cn-panels{display:grid;margin-bottom:18px}
 .cn-p{grid-area:1/1;align-self:end;opacity:0;transform:translateY(22px);transition:opacity .35s ease,transform .35s ease;pointer-events:none}
 .cn-p.on{opacity:1;transform:none;pointer-events:auto;transition:opacity .7s cubic-bezier(.2,.8,.2,1) .3s,transform .7s cubic-bezier(.2,.8,.2,1) .3s}
@@ -604,7 +608,7 @@ html.fx-cards .card:not(.fxin){opacity:0;translate:0 48px;scale:.95;filter:blur(
 @media(max-width:760px){
  .cine{height:calc(100svh - 58px);min-height:620px}
  .cine .cn-shade{background:linear-gradient(0deg,#08080a 0%,#08080a 30%,rgba(8,8,10,.75) 44%,rgba(8,8,10,0) 60%),radial-gradient(120% 90% at 50% 35%,transparent 50%,rgba(0,0,0,.5))}
- .cn-in{top:auto;bottom:22px;transform:none;inset-inline:6vw;width:auto}
+ .cn-in{top:auto;bottom:22px;transform:none;right:6vw;left:6vw;width:auto}
  .cn-p h1,.cn-p h2{font-size:2.05rem}
  .cn-specs div{padding:9px 12px}.cn-specs b{font-size:1.2rem}
  .cn-dots{margin-top:14px;justify-content:center}
@@ -680,7 +684,8 @@ html.fx-cards .card:not(.fxin){opacity:0;translate:0 48px;scale:.95;filter:blur(
       const af=g.getExtension("EXT_texture_filter_anisotropic")||g.getExtension("WEBKIT_EXT_texture_filter_anisotropic");
       if(af)g.texParameterf(g.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,g.getParameter(af.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
       ready=true;draw(0)};
-    im.src="img/fx/cine/label.webp?v=2";
+    im.onerror=()=>{if(!/\.jpg/.test(im.src))im.src="img/fx/cine/label.jpg?v=2"};
+    im.src=(window.NOWEBP?"img/fx/cine/label.jpg":"img/fx/cine/label.webp")+"?v=2";
     function draw(dt){if(!ready)return;T=(T+dt/REV)%1;
       g.viewport(0,0,cv.width,cv.height);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.uniform1f(ut,T+.8);g.drawArrays(g.TRIANGLE_STRIP,0,4)}
     (function loop(now){requestAnimationFrame(loop);const dt=prev?Math.min(50,now-prev):0;prev=now;if(vis&&started)draw(dt)})(0);
