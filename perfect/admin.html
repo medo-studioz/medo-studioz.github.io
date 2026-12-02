@@ -498,6 +498,11 @@ const PSData = (() => {
       try { return !!chk(await c.rpc("is_admin")); } catch (e) { return false; }
     },
     async logout() { if (!live) { sessionStorage.removeItem("ps_demo_auth"); return; } const c = await client(); await c.auth.signOut(); },
+    async resetCustPass(phone, pass) {
+      if (!live) { const d = local(), cu = d.customers.find(x => x.phone === phoneNorm(phone)); if (!cu) throw new Error("ما لقينا عميل بهالرقم"); cu.pass = pass; saveLocal(d); return; }
+      const c = await client(); const r = await c.rpc("admin_reset_password", { p_phone: phoneNorm(phone), p_pass: pass });
+      if (r.error) { const m = r.error.message || ""; throw new Error(/function|schema cache/i.test(m) ? "ميزة إعادة تعيين كلمة المرور تحتاج تفعيل في قاعدة البيانات (ملف SQL)" : /no_customer/.test(m) ? "ما لقينا حساب بهالرقم" : /not_admin/.test(m) ? "هذا الحساب ما عنده صلاحية" : m); }
+    },
     async uploadImage(blob) {
       if (!live) return await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
       const c = await client();
@@ -937,8 +942,17 @@ $("#mode").textContent=PSData.live?"● متصل بقاعدة البيانات":
 
 async function boot(){D=await PSData.load();D.orders=await PSData.orders();PSData.list("reviews").then(updPending).catch(()=>{});$("#login").style.display="none";$("#app").style.display="grid";show();}
 if(await PSData.session())boot();
+/* ===== قفل مؤقت بعد محاولات دخول غلط (٥ محاولات = ١٥ دقيقة) ===== */
+const PSLock={max:5,mins:15,
+  k:s=>"ps_lk_"+s,
+  get(s){try{return JSON.parse(localStorage.getItem(this.k(s))||"{}")}catch(e){return{}}},
+  left(s){const v=this.get(s);return v.until&&v.until>Date.now()?Math.ceil((v.until-Date.now())/60000):0;},
+  fail(s){const v=this.get(s);if(v.until&&v.until<=Date.now()){v.n=0;v.until=0;}v.n=(v.n||0)+1;if(v.n>=this.max)v.until=Date.now()+this.mins*60000;try{localStorage.setItem(this.k(s),JSON.stringify(v))}catch(e){}return this.max-v.n;},
+  ok(s){try{localStorage.removeItem(this.k(s))}catch(e){}}};
 $("#lform").onsubmit=async e=>{e.preventDefault();$("#lerr").textContent="";
-  try{await PSData.login($("#lemail").value.trim(),$("#lpass").value);boot();}catch(er){$("#lerr").textContent=er.message;}};
+  const lm=PSLock.left("admin");if(lm)return $("#lerr").textContent=`محاولات غلط كثيرة. جرّب بعد ${num(lm)} دقيقة.`;
+  try{await PSData.login($("#lemail").value.trim(),$("#lpass").value);PSLock.ok("admin");boot();}
+  catch(er){let m=er.message;if(/غلط/.test(m)){const r=PSLock.fail("admin");if(r<=0)m=`محاولات غلط كثيرة، انقفل الدخول ${num(PSLock.mins)} دقيقة.`;else if(r<=2)m+=` • باقي ${num(r)} محاولة`;}$("#lerr").textContent=m;}};
 const out=async()=>{await PSData.logout();location.reload();};$("#out").onclick=out;$("#out2").onclick=out;
 
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));show();});
@@ -1217,10 +1231,18 @@ async function vCustomers(){
    ${CU.map(c=>`<tr data-id="${c.id}"><td class="ci"><b>${esc(c.name||"—")}</b></td><td dir="ltr" style="text-align:right">${esc(String(c.phone||"").replace(/^966/,"0"))}</td>
     <td class="hm" style="font-size:.85rem;color:var(--mut)">${c.fit&&c.fit.goal&&typeof PSPlan!=="undefined"&&PSPlan.GOAL[c.fit.goal]?esc(PSPlan.GOAL[c.fit.goal].name)+" • "+num(c.fit.weight)+" كجم":"—"}</td>
     <td>${num(oc(c.id).length)} • ${num(oc(c.id).reduce((a,o)=>a+(+o.total),0))}${sar}</td><td><input type="number" value="${c.points}" data-p style="max-width:110px"></td>
-    <td class="ac"><div class="acts"><button class="btn gh sm" data-s>حفظ النقاط</button>${c.phone?`<a class="btn gh sm" target="_blank" href="https://wa.me/${esc(c.phone)}">واتساب</a>`:""}</div></td></tr>`).join("")}</tbody></table>`
+    <td class="ac"><div class="acts"><button class="btn gh sm" data-s>حفظ النقاط</button>${c.phone?`<button class="btn gh sm" data-rp>كلمة مرور جديدة</button>`:""}${c.phone?`<a class="btn gh sm" target="_blank" href="https://wa.me/${esc(c.phone)}">واتساب</a>`:""}</div></td></tr>`).join("")}</tbody></table>`
    :`<div class="empty">ما فيه عملاء مسجّلين للحين. العملاء يسوون حساب من زر 👤 في الموقع.</div>`}`;
   $("#view").querySelectorAll("tr[data-id]").forEach(tr=>{tr.querySelector("[data-s]").onclick=async()=>{const v=Math.max(0,parseInt(tr.querySelector("[data-p]").value)||0);
-    await PSData.update("customers",tr.dataset.id,{points:v});toast("انحفظت النقاط ✓");};});
+    await PSData.update("customers",tr.dataset.id,{points:v});toast("انحفظت النقاط ✓");};
+    const rp=tr.querySelector("[data-rp]");if(rp)rp.onclick=async()=>{const cu=CU.find(x=>x.id===tr.dataset.id);if(!cu)return;
+      const tmp=String(100000+(crypto.getRandomValues(new Uint32Array(1))[0]%900000))+String.fromCharCode(97+(crypto.getRandomValues(new Uint8Array(1))[0]%26));
+      if(!confirm(`نسوي كلمة مرور جديدة لـ ${cu.name||"العميل"}؟\nكلمة المرور القديمة بتتوقف.`))return;
+      rp.disabled=true;try{await PSData.resetCustPass(cu.phone,tmp);
+        const msg=`هلا ${cu.name||""} 👋\nكلمة المرور الجديدة لحسابك في موقع بيرفكت سبلمنت: ${tmp}\nادخل فيها، وغيّرها من «حسابي ← تغيير كلمة المرور».`;
+        prompt("انسخ كلمة المرور الجديدة وأرسلها للعميل (أو اضغط موافق ونفتح الواتساب):",tmp);
+        window.open(`https://wa.me/${cu.phone}?text=${encodeURIComponent(msg)}`,"_blank");toast("تغيّرت كلمة المرور ✓");}
+      catch(er){say(er.message);}rp.disabled=false;};});
 }
 
 /* ============ الأقسام ============ */

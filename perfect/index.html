@@ -109,6 +109,8 @@ section{padding:5rem 0}
 .sh h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900}
 .sh h2 em{font-style:normal;color:var(--gold)}
 .sh p{color:var(--mut)}
+.pwbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.7rem .9rem;margin:.6rem 0}
+.pwbox summary{cursor:pointer;font-weight:800;font-family:Cairo}
 .faq{display:grid;gap:.7rem;max-width:900px}
 .faq-i{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 1.1rem}
 .faq-i summary{cursor:pointer;list-style:none;padding:1rem 0;font-weight:800;font-family:Cairo;display:flex;justify-content:space-between;gap:1rem}
@@ -1133,6 +1135,11 @@ const PSData = (() => {
       return { id: u.id, name: p?.name || "", phone: p?.phone || "", points: p?.points || 0, fit: p?.fit || {}, orders: o, checkins: ck };
     },
     async signOut() { if (!live) { localStorage.removeItem("ps_demo_cust"); return; } const c = await client(); await c.auth.signOut(); },
+    async changePass(pass) {
+      if (String(pass).length < 6) throw new Error("كلمة المرور لازم ٦ خانات أو أكثر");
+      if (!live) { const d = local(), me = demoCust(); if (!me) throw new Error("login_required"); d.customers.find(x => x.id === me.id).pass = pass; saveLocal(d); return; }
+      const c = await client(); const r = await c.auth.updateUser({ password: pass }); if (r.error) throw new Error(r.error.message);
+    },
     async saveFit(fit) {
       if (!live) { const d = local(), me = demoCust(); if (!me) throw new Error("login_required"); d.customers.find(x => x.id === me.id).fit = fit; saveLocal(d); return; }
       const c = await client(); chk(await c.rpc("save_fit", { p: fit }));
@@ -1815,6 +1822,13 @@ if(QS.get("order")){const oid=QS.get("order"),pid=QS.get("id")||"",st=QS.get("st
 /* حساب العميل */
 const stTxt={new:"قيد التجهيز",done:"تم التسليم",cancel:"ملغي"};
 function prefill(){if(!ME)return;if(!$("#cName").value)$("#cName").value=ME.name;if(!$("#cPhone").value)$("#cPhone").value=showPhone(ME.phone);}
+/* ===== قفل مؤقت بعد محاولات دخول غلط (٥ محاولات = ١٥ دقيقة) ===== */
+const PSLock={max:5,mins:15,
+  k:s=>"ps_lk_"+s,
+  get(s){try{return JSON.parse(localStorage.getItem(this.k(s))||"{}")}catch(e){return{}}},
+  left(s){const v=this.get(s);return v.until&&v.until>Date.now()?Math.ceil((v.until-Date.now())/60000):0;},
+  fail(s){const v=this.get(s);if(v.until&&v.until<=Date.now()){v.n=0;v.until=0;}v.n=(v.n||0)+1;if(v.n>=this.max)v.until=Date.now()+this.mins*60000;try{localStorage.setItem(this.k(s),JSON.stringify(v))}catch(e){}return this.max-v.n;},
+  ok(s){try{localStorage.removeItem(this.k(s))}catch(e){}}};
 function openAcc(tab,msg){$("#drawer").classList.remove("on");$("#accD").classList.add("on");ov.classList.add("on");drawAcc(tab||"login",msg);}
 function drawAcc(tab,msg){const B=$("#accBody");
   if(ME){$("#accT").textContent="حسابي";
@@ -1826,7 +1840,14 @@ function drawAcc(tab,msg){const B=$("#accBody");
         <div style="color:var(--mut);font-size:.82rem">${PSU.date(o.created_at)} • ${(o.items||[]).map(i=>esc(i.name)+" ×"+i.qty).join("، ")}</div>
         <div style="display:flex;justify-content:space-between;margin-top:.3rem"><b style="color:var(--gold)">${num(o.total)}${sar}</b><small style="color:var(--mut)">${o.payment==="online"?(o.paid?"مدفوع ✓":"بانتظار تأكيد الدفع"):"دفع عند الاستلام"}${o.points_earned&&o.status!=="cancel"?` • +${num(o.points_earned)} نقطة`:""}</small></div></div>`).join("")
         :`<p style="color:var(--mut)">ما عندك طلبات للحين.</p>`}
+      <details class="pwbox"><summary>🔒 تغيير كلمة المرور</summary><form id="pwForm" class="aform" style="margin-top:.6rem">
+        <input class="fld" id="pw1" type="password" placeholder="كلمة المرور الجديدة (٦ خانات أو أكثر)" autocomplete="new-password" required minlength="6">
+        <input class="fld" id="pw2" type="password" placeholder="أعد كتابتها" autocomplete="new-password" required minlength="6">
+        <div class="aerr" id="pwErr"></div><button class="btn red" type="submit">حفظ كلمة المرور</button></form></details>
       <button class="btn ghost" id="aOut">تسجيل خروج</button>`;
+    $("#pwForm").onsubmit=async e=>{e.preventDefault();const a1=$("#pw1").value,a2=$("#pw2").value;$("#pwErr").textContent="";
+      if(a1!==a2)return $("#pwErr").textContent="الكلمتين مو نفس بعض";
+      const bt=$("#pwForm button");bt.disabled=true;try{await PSData.changePass(a1);toast("تغيّرت كلمة المرور ✓");$("#pwForm").reset();$("#pwForm").closest("details").open=false;}catch(er){$("#pwErr").textContent=psErr(er);}bt.disabled=false;};
     $("#aOut").onclick=async()=>{await PSData.signOut();ME=null;$("#accBtn").classList.remove("in");drawCart();drawAcc("login");};return;}
   $("#accT").textContent=tab==="signup"?"حساب جديد":"تسجيل الدخول";
   B.innerHTML=`${msg?`<p style="color:var(--cy);font-weight:700">${esc(msg)}</p>`:""}<div class="atabs"><button data-t="login" class="${tab==="login"?"on":""}">دخول</button><button data-t="signup" class="${tab==="signup"?"on":""}">حساب جديد</button></div>
@@ -1835,10 +1856,13 @@ function drawAcc(tab,msg){const B=$("#accBody");
     <input class="fld" id="aPhone" placeholder="رقم الجوال 05xxxxxxxx" inputmode="tel" dir="ltr" style="text-align:right" required autocomplete="username">
     <input class="fld" id="aPass" type="password" placeholder="كلمة المرور (٦ خانات أو أكثر)" required autocomplete="${tab==="signup"?"new-password":"current-password"}">
     ${tab==="signup"?`<label class="agr"><input type="checkbox" id="aAgree" required>أوافق على <button type="button" class="plink" data-priv>سياسة الخصوصية</button></label>`:""}<div class="aerr" id="aErr"></div><button class="btn red" type="submit">${tab==="signup"?"سوِّ حسابي":"دخول"}</button>
-    ${tab==="login"?`<a style="color:var(--mut);font-size:.85rem;text-align:center" target="_blank" rel="noopener" href="${wa("السلام عليكم، نسيت كلمة مرور حسابي في الموقع")}">نسيت كلمة المرور؟ كلمنا واتساب</a>`:""}</form>`;
+    ${tab==="login"?`<a id="aForgot" style="color:var(--mut);font-size:.85rem;text-align:center" target="_blank" rel="noopener" href="${wa("السلام عليكم، نسيت كلمة مرور حسابي في الموقع")}">نسيت كلمة المرور؟ كلمنا واتساب ونرسل لك كلمة مرور جديدة</a>`:""}</form>`;
+  const fg=$("#aForgot");if(fg)fg.onclick=()=>{const ph=$("#aPhone").value.trim();fg.href=wa("السلام عليكم، نسيت كلمة مرور حسابي في الموقع"+(ph?`\nرقم جوالي المسجّل: ${ph}`:""));};
   B.querySelector(".atabs").onclick=e=>{const b=e.target.closest("button");if(b)drawAcc(b.dataset.t);};B.querySelectorAll("[data-priv]").forEach(x=>x.onclick=()=>$("#privD").showModal());
   $("#aForm").onsubmit=async e=>{e.preventDefault();const bt=e.submitter||$("#aForm button[type=submit]");bt.disabled=true;$("#aErr").textContent="";
-    try{if(tab==="signup")await PSData.signUp($("#aName").value.trim(),$("#aPhone").value,$("#aPass").value);else await PSData.signIn($("#aPhone").value,$("#aPass").value);
+    const lk="c"+String($("#aPhone").value).replace(/\D/g,"").slice(-9),lm=tab==="login"?PSLock.left(lk):0;
+    if(lm){$("#aErr").textContent=`محاولات غلط كثيرة. جرّب بعد ${num(lm)} دقيقة، أو اضغط «نسيت كلمة المرور».`;bt.disabled=false;return;}
+    try{if(tab==="signup")await PSData.signUp($("#aName").value.trim(),$("#aPhone").value,$("#aPass").value);else{try{await PSData.signIn($("#aPhone").value,$("#aPass").value);PSLock.ok(lk);}catch(x){if(/Invalid login/i.test(String(x&&x.message||x))){const r=PSLock.fail(lk);if(r<=0)throw new Error(`محاولات غلط كثيرة، انقفل الدخول ${num(PSLock.mins)} دقيقة. لو نسيت كلمة المرور كلمنا واتساب.`);if(r<=2)throw new Error(`رقم الجوال أو كلمة المرور غلط. باقي لك ${num(r)} محاولة.`);}throw x;}}
       ME=await PSData.me();$("#accBtn").classList.toggle("in",!!ME);prefill();drawCart();drawAcc();toast(tab==="signup"?"أهلًا فيك! انسوى حسابك ✓":"أهلًا فيك من جديد ✓");}
     catch(er){$("#aErr").textContent=psErr(er);}bt.disabled=false;};}
 $("#accBtn").onclick=()=>openAcc("login");
