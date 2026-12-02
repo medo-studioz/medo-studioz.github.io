@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://*.moyasar.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.moyasar.com; font-src 'self' data: https://fonts.gstatic.com https://*.moyasar.com; img-src 'self' data: blob: https:; connect-src 'self' https://sfvttxcivlidsnwvizmc.supabase.co wss://sfvttxcivlidsnwvizmc.supabase.co https://cdn.jsdelivr.net https://*.moyasar.com; frame-src https://www.google.com https://*.moyasar.com https://*.apple.com; form-action 'self' https://*.moyasar.com; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://cdn.jsdelivr.net https://*.moyasar.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.moyasar.com; font-src 'self' data: https://fonts.gstatic.com https://*.moyasar.com; img-src 'self' data: blob: https:; connect-src 'self' https://challenges.cloudflare.com https://sfvttxcivlidsnwvizmc.supabase.co wss://sfvttxcivlidsnwvizmc.supabase.co https://cdn.jsdelivr.net https://*.moyasar.com; frame-src https://www.google.com https://challenges.cloudflare.com https://*.moyasar.com https://*.apple.com; form-action 'self' https://*.moyasar.com; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 
@@ -109,6 +109,7 @@ section{padding:5rem 0}
 .sh h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900}
 .sh h2 em{font-style:normal;color:var(--gold)}
 .sh p{color:var(--mut)}
+.tsbox{min-height:65px;margin:.3rem 0}
 .pwbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.7rem .9rem;margin:.6rem 0}
 .pwbox summary{cursor:pointer;font-weight:800;font-family:Cairo}
 .faq{display:grid;gap:.7rem;max-width:900px}
@@ -1105,21 +1106,21 @@ const PSData = (() => {
       const c = await client(); chk(await c.rpc("add_review", { p_product: product, p_rating: rating, p_body: body }));
     },
     /* ===== حساب العميل ===== */
-    async signUp(name, phone, pass) {
+    async signUp(name, phone, pass, tok) {
       if (phoneNorm(phone).length < 11) throw new Error("اكتب رقم جوال صحيح");
       if (String(pass).length < 6) throw new Error("كلمة المرور لازم ٦ خانات أو أكثر");
       if (!live) { const d = local(); if (d.customers.some(c => c.phone === phoneNorm(phone))) throw new Error("User already registered");
         const c = { id: uid(), name, phone: phoneNorm(phone), pass, points: 0 }; d.customers.push(c); saveLocal(d); localStorage.setItem("ps_demo_cust", c.id); return; }
       const c = await client();
-      const r = await c.auth.signUp({ email: custEmail(phone), password: pass, options: { data: { name } } });
+      const r = await c.auth.signUp({ email: custEmail(phone), password: pass, options: { data: { name }, captchaToken: tok || undefined } });
       if (r.error) throw new Error(r.error.message);
       if (!r.data.session) throw new Error("التسجيل يحتاج تفعيل من إعدادات المحل (إيقاف تأكيد الإيميل)");
       chk(await c.rpc("save_profile", { p_name: name, p_phone: phoneNorm(phone) }));
     },
-    async signIn(phone, pass) {
+    async signIn(phone, pass, tok) {
       if (!live) { const c = local().customers.find(x => x.phone === phoneNorm(phone) && x.pass === pass); if (!c) throw new Error("Invalid login credentials"); localStorage.setItem("ps_demo_cust", c.id); return; }
       const c = await client();
-      const r = await c.auth.signInWithPassword({ email: custEmail(phone), password: pass });
+      const r = await c.auth.signInWithPassword({ email: custEmail(phone), password: pass, options: { captchaToken: tok || undefined } });
       if (r.error) throw new Error(r.error.message);
     },
     async me() {
@@ -1155,12 +1156,12 @@ const PSData = (() => {
       const c = await client(); chk(await c.rpc("save_profile", { p_name: name, p_phone: "" })); },
 
     /* ===== لوحة التحكم ===== */
-    async login(user, pass) {
+    async login(user, pass, tok) {
       if (!live) { if (pass === PS_CONFIG.DEMO_PASSWORD) { sessionStorage.setItem("ps_demo_auth", "1"); return true; } throw new Error("كلمة المرور غلط"); }
       const c = await client();
       let email = String(user).trim(); if (!email.includes("@")) email = email.toLowerCase() + "@perfect-supplement.store";
-      const { error } = await c.auth.signInWithPassword({ email, password: pass });
-      if (error) throw new Error("اسم المستخدم أو كلمة المرور غلط");
+      const { error } = await c.auth.signInWithPassword({ email, password: pass, options: { captchaToken: tok || undefined } });
+      if (error) throw new Error(/captcha/i.test(error.message || "") ? "captcha_failed" : "اسم المستخدم أو كلمة المرور غلط");
       const adm = chk(await c.rpc("is_admin"));
       if (!adm) { await c.auth.signOut(); throw new Error("هذا الحساب مو حساب المحل"); }
       return true;
@@ -1822,6 +1823,14 @@ if(QS.get("order")){const oid=QS.get("order"),pid=QS.get("id")||"",st=QS.get("st
 /* حساب العميل */
 const stTxt={new:"قيد التجهيز",done:"تم التسليم",cancel:"ملغي"};
 function prefill(){if(!ME)return;if(!$("#cName").value)$("#cName").value=ME.name;if(!$("#cPhone").value)$("#cPhone").value=showPhone(ME.phone);}
+/* ===== حماية كلاود فلير من البوتات (Turnstile) ===== */
+const PSBot={key:"0x4AAAAAAGdDFyXSAZdnLMhU",p:null,
+  load(){return this.p||(this.p=new Promise((ok,no)=>{if(window.turnstile)return ok();const s=document.createElement("script");s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;s.onload=()=>ok();s.onerror=()=>{this.p=null;no(new Error("ما قدرنا نحمّل التحقق، تأكد من الإنترنت وجرب مرة ثانية"));};document.head.appendChild(s);}));},
+  async mount(el){el.innerHTML="";el.dataset.tok="";try{await this.load();}catch(e){el.textContent=e.message;return;}
+    el._w=turnstile.render(el,{sitekey:this.key,language:"ar",theme:document.documentElement.dataset.theme==="light"?"light":"dark",size:"flexible",
+      callback:t=>{el.dataset.tok=t;},"expired-callback":()=>{el.dataset.tok="";},"error-callback":()=>{el.dataset.tok="";}});},
+  tok(el){return el&&el.dataset.tok||"";},
+  reset(el){if(el)el.dataset.tok="";try{if(window.turnstile&&el&&el._w!==undefined)turnstile.reset(el._w);}catch(e){}}};
 /* ===== قفل مؤقت بعد محاولات دخول غلط (٥ محاولات = ١٥ دقيقة) ===== */
 const PSLock={max:5,mins:15,
   k:s=>"ps_lk_"+s,
@@ -1855,16 +1864,18 @@ function drawAcc(tab,msg){const B=$("#accBody");
    <form class="aform" id="aForm">${tab==="signup"?`<input class="fld" id="aName" placeholder="اسمك" required>`:""}
     <input class="fld" id="aPhone" placeholder="رقم الجوال 05xxxxxxxx" inputmode="tel" dir="ltr" style="text-align:right" required autocomplete="username">
     <input class="fld" id="aPass" type="password" placeholder="كلمة المرور (٦ خانات أو أكثر)" required autocomplete="${tab==="signup"?"new-password":"current-password"}">
-    ${tab==="signup"?`<label class="agr"><input type="checkbox" id="aAgree" required>أوافق على <button type="button" class="plink" data-priv>سياسة الخصوصية</button></label>`:""}<div class="aerr" id="aErr"></div><button class="btn red" type="submit">${tab==="signup"?"سوِّ حسابي":"دخول"}</button>
+    ${tab==="signup"?`<label class="agr"><input type="checkbox" id="aAgree" required>أوافق على <button type="button" class="plink" data-priv>سياسة الخصوصية</button></label>`:""}<div id="aBot" class="tsbox"></div><div class="aerr" id="aErr"></div><button class="btn red" type="submit">${tab==="signup"?"سوِّ حسابي":"دخول"}</button>
     ${tab==="login"?`<a id="aForgot" style="color:var(--mut);font-size:.85rem;text-align:center" target="_blank" rel="noopener" href="${wa("السلام عليكم، نسيت كلمة مرور حسابي في الموقع")}">نسيت كلمة المرور؟ كلمنا واتساب ونرسل لك كلمة مرور جديدة</a>`:""}</form>`;
+  PSBot.mount($("#aBot"));
   const fg=$("#aForgot");if(fg)fg.onclick=()=>{const ph=$("#aPhone").value.trim();fg.href=wa("السلام عليكم، نسيت كلمة مرور حسابي في الموقع"+(ph?`\nرقم جوالي المسجّل: ${ph}`:""));};
   B.querySelector(".atabs").onclick=e=>{const b=e.target.closest("button");if(b)drawAcc(b.dataset.t);};B.querySelectorAll("[data-priv]").forEach(x=>x.onclick=()=>$("#privD").showModal());
   $("#aForm").onsubmit=async e=>{e.preventDefault();const bt=e.submitter||$("#aForm button[type=submit]");bt.disabled=true;$("#aErr").textContent="";
     const lk="c"+String($("#aPhone").value).replace(/\D/g,"").slice(-9),lm=tab==="login"?PSLock.left(lk):0;
     if(lm){$("#aErr").textContent=`محاولات غلط كثيرة. جرّب بعد ${num(lm)} دقيقة، أو اضغط «نسيت كلمة المرور».`;bt.disabled=false;return;}
-    try{if(tab==="signup")await PSData.signUp($("#aName").value.trim(),$("#aPhone").value,$("#aPass").value);else{try{await PSData.signIn($("#aPhone").value,$("#aPass").value);PSLock.ok(lk);}catch(x){if(/Invalid login/i.test(String(x&&x.message||x))){const r=PSLock.fail(lk);if(r<=0)throw new Error(`محاولات غلط كثيرة، انقفل الدخول ${num(PSLock.mins)} دقيقة. لو نسيت كلمة المرور كلمنا واتساب.`);if(r<=2)throw new Error(`رقم الجوال أو كلمة المرور غلط. باقي لك ${num(r)} محاولة.`);}throw x;}}
+    const tk=PSBot.tok($("#aBot"));if(PSData.live&&!tk){$("#aErr").textContent="انتظر ثانية لين يكتمل التحقق اللي تحت ✓ وبعدها اضغط مرة ثانية";bt.disabled=false;return;}
+    try{if(tab==="signup")await PSData.signUp($("#aName").value.trim(),$("#aPhone").value,$("#aPass").value,tk);else{try{await PSData.signIn($("#aPhone").value,$("#aPass").value,tk);PSLock.ok(lk);}catch(x){if(/Invalid login/i.test(String(x&&x.message||x))){const r=PSLock.fail(lk);if(r<=0)throw new Error(`محاولات غلط كثيرة، انقفل الدخول ${num(PSLock.mins)} دقيقة. لو نسيت كلمة المرور كلمنا واتساب.`);if(r<=2)throw new Error(`رقم الجوال أو كلمة المرور غلط. باقي لك ${num(r)} محاولة.`);}throw x;}}
       ME=await PSData.me();$("#accBtn").classList.toggle("in",!!ME);prefill();drawCart();drawAcc();toast(tab==="signup"?"أهلًا فيك! انسوى حسابك ✓":"أهلًا فيك من جديد ✓");}
-    catch(er){$("#aErr").textContent=psErr(er);}bt.disabled=false;};}
+    catch(er){$("#aErr").textContent=/captcha/i.test(String(er&&er.message||er))?"فشل التحقق من إنك مو روبوت، جرّب مرة ثانية":psErr(er);PSBot.reset($("#aBot"));}bt.disabled=false;};}
 $("#accBtn").onclick=()=>openAcc("login");
 try{ME=await PSData.me();}catch(e){ME=null;}
 $("#accBtn").classList.toggle("in",!!ME);prefill();

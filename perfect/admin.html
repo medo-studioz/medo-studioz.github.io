@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://sfvttxcivlidsnwvizmc.supabase.co wss://sfvttxcivlidsnwvizmc.supabase.co https://cdn.jsdelivr.net; frame-src https://www.google.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://challenges.cloudflare.com https://sfvttxcivlidsnwvizmc.supabase.co wss://sfvttxcivlidsnwvizmc.supabase.co https://cdn.jsdelivr.net; frame-src https://www.google.com https://challenges.cloudflare.com; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -168,6 +168,7 @@ input[type=color]{width:42px;height:42px;padding:3px;border-radius:10px}
     <div class="demo" id="demoNote">وضع التجربة شغّال — كلمة المرور: <b dir="ltr">admin123</b><br>التعديلات تنحفظ في هذا المتصفح بس، لين نربط قاعدة البيانات.</div>
     <input id="lemail" type="text" placeholder="اسم المستخدم" dir="ltr" autocomplete="username" autocapitalize="off">
     <input id="lpass" type="password" placeholder="كلمة المرور" dir="ltr" autocomplete="current-password" required>
+    <div id="lbot" style="min-height:65px"></div>
     <div class="err" id="lerr"></div>
     <button class="btn red" type="submit">دخول</button>
     <a href="index.html" style="color:var(--mut);font-size:.9rem">↩ رجوع للموقع</a>
@@ -437,21 +438,21 @@ const PSData = (() => {
       const c = await client(); chk(await c.rpc("add_review", { p_product: product, p_rating: rating, p_body: body }));
     },
     /* ===== حساب العميل ===== */
-    async signUp(name, phone, pass) {
+    async signUp(name, phone, pass, tok) {
       if (phoneNorm(phone).length < 11) throw new Error("اكتب رقم جوال صحيح");
       if (String(pass).length < 6) throw new Error("كلمة المرور لازم ٦ خانات أو أكثر");
       if (!live) { const d = local(); if (d.customers.some(c => c.phone === phoneNorm(phone))) throw new Error("User already registered");
         const c = { id: uid(), name, phone: phoneNorm(phone), pass, points: 0 }; d.customers.push(c); saveLocal(d); localStorage.setItem("ps_demo_cust", c.id); return; }
       const c = await client();
-      const r = await c.auth.signUp({ email: custEmail(phone), password: pass, options: { data: { name } } });
+      const r = await c.auth.signUp({ email: custEmail(phone), password: pass, options: { data: { name }, captchaToken: tok || undefined } });
       if (r.error) throw new Error(r.error.message);
       if (!r.data.session) throw new Error("التسجيل يحتاج تفعيل من إعدادات المحل (إيقاف تأكيد الإيميل)");
       chk(await c.rpc("save_profile", { p_name: name, p_phone: phoneNorm(phone) }));
     },
-    async signIn(phone, pass) {
+    async signIn(phone, pass, tok) {
       if (!live) { const c = local().customers.find(x => x.phone === phoneNorm(phone) && x.pass === pass); if (!c) throw new Error("Invalid login credentials"); localStorage.setItem("ps_demo_cust", c.id); return; }
       const c = await client();
-      const r = await c.auth.signInWithPassword({ email: custEmail(phone), password: pass });
+      const r = await c.auth.signInWithPassword({ email: custEmail(phone), password: pass, options: { captchaToken: tok || undefined } });
       if (r.error) throw new Error(r.error.message);
     },
     async me() {
@@ -482,12 +483,12 @@ const PSData = (() => {
       const c = await client(); chk(await c.rpc("save_profile", { p_name: name, p_phone: "" })); },
 
     /* ===== لوحة التحكم ===== */
-    async login(user, pass) {
+    async login(user, pass, tok) {
       if (!live) { if (pass === PS_CONFIG.DEMO_PASSWORD) { sessionStorage.setItem("ps_demo_auth", "1"); return true; } throw new Error("كلمة المرور غلط"); }
       const c = await client();
       let email = String(user).trim(); if (!email.includes("@")) email = email.toLowerCase() + "@perfect-supplement.store";
-      const { error } = await c.auth.signInWithPassword({ email, password: pass });
-      if (error) throw new Error("اسم المستخدم أو كلمة المرور غلط");
+      const { error } = await c.auth.signInWithPassword({ email, password: pass, options: { captchaToken: tok || undefined } });
+      if (error) throw new Error(/captcha/i.test(error.message || "") ? "captcha_failed" : "اسم المستخدم أو كلمة المرور غلط");
       const adm = chk(await c.rpc("is_admin"));
       if (!adm) { await c.auth.signOut(); throw new Error("هذا الحساب مو حساب المحل"); }
       return true;
@@ -949,10 +950,20 @@ const PSLock={max:5,mins:15,
   left(s){const v=this.get(s);return v.until&&v.until>Date.now()?Math.ceil((v.until-Date.now())/60000):0;},
   fail(s){const v=this.get(s);if(v.until&&v.until<=Date.now()){v.n=0;v.until=0;}v.n=(v.n||0)+1;if(v.n>=this.max)v.until=Date.now()+this.mins*60000;try{localStorage.setItem(this.k(s),JSON.stringify(v))}catch(e){}return this.max-v.n;},
   ok(s){try{localStorage.removeItem(this.k(s))}catch(e){}}};
+/* ===== حماية كلاود فلير من البوتات (Turnstile) ===== */
+const PSBot={key:"0x4AAAAAAGdDFyXSAZdnLMhU",p:null,
+  load(){return this.p||(this.p=new Promise((ok,no)=>{if(window.turnstile)return ok();const s=document.createElement("script");s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;s.onload=()=>ok();s.onerror=()=>{this.p=null;no(new Error("ما قدرنا نحمّل التحقق، تأكد من الإنترنت وجرب مرة ثانية"));};document.head.appendChild(s);}));},
+  async mount(el){el.innerHTML="";el.dataset.tok="";try{await this.load();}catch(e){el.textContent=e.message;return;}
+    el._w=turnstile.render(el,{sitekey:this.key,language:"ar",theme:document.documentElement.dataset.theme==="light"?"light":"dark",size:"flexible",
+      callback:t=>{el.dataset.tok=t;},"expired-callback":()=>{el.dataset.tok="";},"error-callback":()=>{el.dataset.tok="";}});},
+  tok(el){return el&&el.dataset.tok||"";},
+  reset(el){if(el)el.dataset.tok="";try{if(window.turnstile&&el&&el._w!==undefined)turnstile.reset(el._w);}catch(e){}}};
+if(PSData.live)PSBot.mount($("#lbot"));
 $("#lform").onsubmit=async e=>{e.preventDefault();$("#lerr").textContent="";
+  const tk=PSBot.tok($("#lbot"));if(PSData.live&&!tk)return $("#lerr").textContent="انتظر لين يكتمل التحقق ✓ وبعدها اضغط دخول";
   const lm=PSLock.left("admin");if(lm)return $("#lerr").textContent=`محاولات غلط كثيرة. جرّب بعد ${num(lm)} دقيقة.`;
-  try{await PSData.login($("#lemail").value.trim(),$("#lpass").value);PSLock.ok("admin");boot();}
-  catch(er){let m=er.message;if(/غلط/.test(m)){const r=PSLock.fail("admin");if(r<=0)m=`محاولات غلط كثيرة، انقفل الدخول ${num(PSLock.mins)} دقيقة.`;else if(r<=2)m+=` • باقي ${num(r)} محاولة`;}$("#lerr").textContent=m;}};
+  try{await PSData.login($("#lemail").value.trim(),$("#lpass").value,tk);PSLock.ok("admin");boot();}
+  catch(er){let m=er.message;if(/غلط/.test(m)){const r=PSLock.fail("admin");if(r<=0)m=`محاولات غلط كثيرة، انقفل الدخول ${num(PSLock.mins)} دقيقة.`;else if(r<=2)m+=` • باقي ${num(r)} محاولة`;}if(/captcha/i.test(m))m="فشل التحقق من إنك مو روبوت، جرّب مرة ثانية";PSBot.reset($("#lbot"));$("#lerr").textContent=m;}};
 const out=async()=>{await PSData.logout();location.reload();};$("#out").onclick=out;$("#out2").onclick=out;
 
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));show();});
