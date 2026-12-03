@@ -53,7 +53,11 @@ def load_live():
         with urllib.request.urlopen(req, timeout=30) as r:
             return json.loads(r.read().decode("utf8"))
     st = get("settings?select=data&id=eq.1")
-    return {"s": (st[0]["data"] if st else {}) or {}, "c": get("categories?select=*&order=sort"), "p": get("products?select=*&order=sort")}
+    try:
+        revs = get("reviews?select=product_id,name,rating,body,created_at&approved=eq.true&order=created_at.desc")
+    except Exception:
+        revs = []
+    return {"s": (st[0]["data"] if st else {}) or {}, "c": get("categories?select=*&order=sort"), "p": get("products?select=*&order=sort"), "r": revs}
 
 DEF_S = {
     "store_name": "Perfect Supplement", "store_name_ar": "بيرفكت سبلمنت للمكملات الغذائية",
@@ -192,6 +196,7 @@ def build(data):
     S = dict(DEF_S); S.update({k: v for k, v in (data.get("s") or {}).items() if v not in (None, "")})
     cats = data.get("c") or []
     prods = [p for p in (data.get("p") or []) if p.get("name") and float(p.get("price") or 0) > 0]
+    REVS = [r for r in (data.get("r") or []) if r.get("product_id") and 1 <= int(r.get("rating") or 0) <= 5]
 
     used = set()
     def uniq(s, fb):
@@ -258,11 +263,25 @@ def build(data):
             "offers": {"@type": "Offer", "url": url, "price": str(p["price"]), "priceCurrency": "SAR",
                        "availability": "https://schema.org/" + ("InStock" if instock else "OutOfStock"),
                        "itemCondition": "https://schema.org/NewCondition", "seller": store_ref,
-                       "availableDeliveryMethod": "https://schema.org/OnSitePickup"}},
+                       "availableDeliveryMethod": "https://schema.org/OnSitePickup",
+                       "shippingDetails": {"@type": "OfferShippingDetails", "doesNotShip": True,
+                                           "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "SA"}}}},
             {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "بيرفكت سبلمنت", "item": DOMAIN + "/"}]
                 + ([{"@type": "ListItem", "position": 2, "name": cat["name"], "item": f"{DOMAIN}/c/{cslug[cat['id']]}/"}] if cat else [])
                 + [{"@type": "ListItem", "position": 3 if cat else 2, "name": name, "item": url}]}]
+        prev = [r for r in REVS if r["product_id"] == p["id"]]
+        rev_html = ""
+        if prev:
+            avg = round(sum(int(r["rating"]) for r in prev) / len(prev), 1)
+            ld[0]["aggregateRating"] = {"@type": "AggregateRating", "ratingValue": avg, "reviewCount": len(prev), "bestRating": 5, "worstRating": 1}
+            ld[0]["review"] = [{"@type": "Review", "author": {"@type": "Person", "name": (r.get("name") or "عميل").strip()[:40] or "عميل"},
+                                "reviewRating": {"@type": "Rating", "ratingValue": int(r["rating"]), "bestRating": 5, "worstRating": 1},
+                                **({"reviewBody": r["body"]} if r.get("body") else {}),
+                                **({"datePublished": str(r["created_at"])[:10]} if r.get("created_at") else {})} for r in prev[:5]]
+            rev_html = ('<div class="box"><h2>تقييمات العملاء (' + ar(avg) + ' من ٥ • ' + ar(len(prev)) + ' تقييم)</h2>'
+                        + "".join(f'<p class="desc"><b>{"★" * int(r["rating"])}{"☆" * (5 - int(r["rating"]))}</b> {e((r.get("name") or "عميل").strip()[:40])}'
+                                  + (f'<br>{e(r["body"])}' if r.get("body") else "") + '</p>' for r in prev[:10]) + '</div>')
         crumbs = f'<nav class="crumbs"><a href="/">الرئيسية</a> ‹ ' + (f'<a href="/c/{e(cslug[cat["id"]])}/">{e(cat["name"])}</a> ‹ ' if cat else "") + f'<span>{e(name)}</span></nav>'
         thumbs = ('<div class="thumbs">' + "".join(f'<img src="{e(x)}" alt="{e(name)} صورة {ar(i+1)}" loading="lazy">' for i, x in enumerate(imgs[1:])) + "</div>") if len(imgs) > 1 else ""
         body = f"""<i hidden id="pspid" title="{e(p["id"])}"></i>{crumbs}
@@ -277,7 +296,7 @@ def build(data):
   <div class="stock {'ok' if instock else 'no'}">{'✓ متوفر في الفرع' if instock else '✗ غير متوفر حاليًا'}</div>
   <div class="ctas"><a class="btn gold" href="/?p={e(p['id'])}#shop">اطلبه من المتجر</a><a class="btn wa" href="{e(wa)}" target="_blank" rel="noopener">{WA_SVG} احجزه واتساب</a></div>
   {f'<div class="box"><h2>عن المنتج</h2><p class="desc">{e(p.get("description"))}</p></div>' if p.get('description') else ''}
-  {opts}{nut_html}{secs}
+  {opts}{nut_html}{secs}{rev_html}
   <div class="box"><div class="pick"><span class="ic">📍</span><div><b>استلام من الفرع في {CITY}</b><br><span style="color:var(--mut)">{e(S.get('address'))}<br>احجز طلبك من الموقع أو الواتساب، واستلمه وادفع في الفرع.</span></div></div></div>
  </div>
 </section>
