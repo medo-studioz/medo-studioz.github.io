@@ -260,7 +260,18 @@ footer .f{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;ali
  .modal .mb{overflow:auto;padding:clamp(1.6rem,2.6vw,3rem);gap:1rem;overscroll-behavior:contain}
  .modal .mb>*{flex-shrink:0}
  .modal .mb h3,.modal .mb h2{font-size:clamp(1.6rem,2.2vw,2.4rem)}.modal .mb p{font-size:clamp(.95rem,1vw,1.1rem)}}
-@media(max-width:720px){.modal{place-items:end center;padding:0}.modal .box{grid-template-columns:1fr;border-radius:26px 26px 0 0}.modal .mi{position:relative}.modal .mi img#mimg{max-height:40svh;min-height:0}}
+@media(max-width:720px){.modal{place-items:stretch;padding:0}
+ .modal .box{grid-template-columns:minmax(0,1fr);width:100%;height:100dvh;max-height:100dvh;border-radius:0;border:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+ .modal .box>*{min-width:0}
+ .modal .mi{position:relative}.modal .mi img#mimg{max-height:44svh;min-height:0}
+ .modal .mb{padding:1.1rem 1rem 0;gap:.85rem}
+ .modal .mb h2{font-size:1.35rem!important;line-height:1.4}
+ .modal [data-close]{position:fixed;top:calc(.7rem + env(safe-area-inset-top));left:.7rem;z-index:6;width:44px;height:44px;border-radius:50%;background:rgba(10,10,12,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);font-size:1.5rem}
+ .modal .opts button{min-height:44px}
+ .modal .qty button{min-width:44px;min-height:44px}
+ .modal #madd{min-height:50px;font-size:1rem}
+ .psec>h3{font-size:1.1rem}
+ .nt th,.nt td{padding:.6rem .7rem;font-size:.92rem}}
 .thumbs{display:flex;gap:.4rem;padding:.6rem;overflow-x:auto;background:var(--bg)}
 .thumbs button{flex:none;width:54px;height:54px;border-radius:10px;overflow:hidden;border:2px solid transparent;opacity:.7}
 .thumbs button.on{border-color:var(--gold);opacity:1}.thumbs img{width:100%;height:100%;object-fit:contain;background:#0f0f12}
@@ -275,6 +286,28 @@ footer .f{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;ali
 .tabs button{padding:.55rem .9rem;font-weight:700;color:var(--mut);border-bottom:2px solid transparent;white-space:nowrap}
 .tabs button.on{color:var(--gold2);border-color:var(--gold)}
 .tabc{color:var(--soft);font-size:.95rem}.tabc p{margin-bottom:.3rem}
+.psecs{display:flex;flex-direction:column;gap:1.1rem;min-width:0}
+.psec{border-top:1px solid var(--line);padding-top:1rem;min-width:0}
+.psec>h3{font-size:1.05rem;font-weight:800;color:var(--txt);margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem}
+.psec>h3::before{content:"";width:4px;height:1.05em;border-radius:3px;background:var(--gold)}
+.nt{table-layout:fixed}.nt th,.nt td{word-break:break-word}
+/* ===== راحة الجوال ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,.btn,[data-id]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(max-width:720px){
+ input,select,textarea,.fld{font-size:16px!important}
+ .btn{white-space:nowrap}
+ .x{width:44px;height:44px}
+ .offer{grid-template-columns:110px minmax(0,1fr);padding:1rem}
+ .offer .pct{left:auto;right:10px;top:10px;font-size:.85rem}
+ .offer h3{font-size:1.05rem;line-height:1.45}
+ .offer .now{font-size:1.45rem}
+ .card h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+}
+@media(max-width:480px){
+ .cn-ctas,.ctas{flex-direction:column;align-items:stretch;gap:.6rem}
+ .cn-ctas .btn,.ctas .btn{width:100%;flex:none}
+}
 .nt{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .nt th,.nt td{padding:.55rem .8rem;border-bottom:1px solid var(--line);text-align:right}
 .nt tr:last-child th,.nt tr:last-child td{border-bottom:0}
@@ -331,7 +364,7 @@ footer .f{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;ali
 .ri img{width:52px;height:52px;border-radius:10px;object-fit:contain;background:#0f0f12;cursor:pointer}
 .ri .rn{font-size:.86rem;font-weight:700;cursor:pointer;line-height:1.35}.ri small{display:block;color:var(--gold);font-family:Cairo;font-weight:800}
 .ri button{width:38px;height:38px;border-radius:10px;border:1px solid rgba(212,162,69,.5);background:rgba(212,162,69,.12);font-weight:900;font-size:1.1rem}
-@media(max-width:720px){.mbuy{position:sticky;bottom:0;z-index:3;background:var(--bg2);margin:0 -1.6rem;padding:.7rem 1.6rem calc(.7rem + env(safe-area-inset-bottom));border-top:1px solid var(--line);box-shadow:0 -12px 24px -14px rgba(0,0,0,.9)}}
+@media(max-width:720px){.mbuy{position:sticky;bottom:0;z-index:3;background:var(--bg2);margin:0 -1rem;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));border-top:1px solid var(--line);box-shadow:0 -12px 24px -14px rgba(0,0,0,.9)}}
 .rv-item{border-bottom:1px solid var(--line);padding:.6rem 0}.rv-item:last-child{border:0}.rv-item b{font-size:.9rem}.rv-item small{color:var(--mut);margin-inline-start:.4rem}
 .rstar{display:flex;gap:.2rem;direction:ltr;justify-content:flex-end}.rstar button{font-size:1.7rem;color:#555}.rstar button.on{color:var(--star)}
 .pbox{display:block!important;width:min(480px,100%)!important;padding:1.4rem}
@@ -1703,10 +1736,9 @@ function openP(id){const p=D.products.find(x=>x.id===id);if(!p)return;mq=1;PST("
    <div class="mbuy" id="mbuy"><div style="display:flex;gap:.6rem;align-items:center"><div class="qty"><button id="mm">−</button><span id="mqv">1</span><button id="mp">+</button></div>
    <button class="btn red" style="flex:1" id="madd"></button></div></div>
    ${relHTML(p)}
-   ${tabs.length?`<div class="tabs" id="mtabs">${tabs.map((t,i)=>`<button class="${i?"":"on"}" data-t="${i}">${esc(t.title)}</button>`).join("")}</div><div class="tabc" id="mtc"></div>`:""}
+   ${tabs.length?`<div class="psecs" id="mtc">${tabs.map((t,i)=>`<section class="psec tabc${t.rev?" rev":""}"><h3>${esc(t.title)}</h3><div ${t.nut?'id="mnut"':""}>${t.nut?"":t.html}</div></section>`).join("")}</div>`:""}
    <a class="btn ghost" target="_blank" rel="noopener" href="${wa(`السلام عليكم، عندي استفسار عن: ${p.name}`)}">اسأل عنه واتساب</a></div>`;
-  let curT=0;
-  function upd(){const c=pick(p,sel);if(tabs[curT]&&tabs[curT].nut&&$("#mtc"))$("#mtc").innerHTML=nutHTML();const old=+p.old_price>c.price?+p.old_price:0;
+  function upd(){const c=pick(p,sel);if($("#mnut"))$("#mnut").innerHTML=nutHTML();const old=+p.old_price>c.price?+p.old_price:0;
     const o=old?Math.round((1-c.price/old)*100):0,dm=+S.free_delivery_min||0,lw=p.stock!=null&&+p.stock>0&&+p.stock<=5&&c.ok;
     $("#mpr").innerHTML=`<div style="display:flex;align-items:baseline;gap:1.1rem;flex-wrap:wrap"><b class="cairo ${old?"sale-now":""}" style="font-size:2.1rem;color:var(--gold)">${num(c.price)}${sar}</b>${old?`<s class="was" style="font-size:1.3rem">${num(old)}</s><span class="save" style="font-size:.9rem">وفّر ${num(old-c.price)} ريال</span>`:""}</div>
      ${lw?`<div class="low" style="margin-top:.35rem">🔥 باقي ${num(p.stock)} بس في المخزون</div>`:""}${+S.delivery_fee>0&&dm>0?`<div class="dnote" style="margin-top:.5rem">🚚 ${c.price>=dm?"توصيله <b>مجاني</b> داخل المدينة":`توصيل <b>مجاني</b> داخل المدينة للطلبات فوق ${num(dm)} ريال`} • أو استلمه من المحل</div>`:""}`;
@@ -1718,7 +1750,7 @@ function openP(id){const p=D.products.find(x=>x.id===id);if(!p)return;mq=1;PST("
   function setImg(u){$("#mimg").src=u;document.querySelectorAll("#mth button").forEach(b=>b.classList.toggle("on",b.dataset.u===u));}
   document.querySelectorAll(".opts").forEach(el=>el.onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;sel[+el.dataset.g]=+b.dataset.i;upd();});
   const th=$("#mth");if(th)th.onclick=e=>{const b=e.target.closest("button");if(b)setImg(b.dataset.u);};
-  const tb=$("#mtabs");if(tb){const show=i=>{curT=i;$("#mtc").innerHTML=tabs[i].nut?nutHTML():tabs[i].html;if(tabs[i].rev)bindRev(p);tb.querySelectorAll("button").forEach(x=>x.classList.toggle("on",+x.dataset.t===i));};tb.onclick=e=>{const b=e.target.closest("button");if(b)show(+b.dataset.t);};show(0);}
+  if(tabs.some(t=>t.rev))bindRev(p);
   $("#mm").onclick=()=>{mq=Math.max(1,mq-1);$("#mqv").textContent=mq;upd();};$("#mp").onclick=()=>{mq++;$("#mqv").textContent=mq;upd();};
   const rl=$("#mrel");if(rl)rl.onclick=e=>{const it=e.target.closest(".ri");if(!it)return;const q=D.products.find(x=>x.id===it.dataset.id);if(!q)return;
     const b=e.target.closest("[data-radd]");const G2=groups(q);
