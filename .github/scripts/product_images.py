@@ -26,7 +26,7 @@ def compose(cut):
     cut = cut.crop(bbox)
     w, h = cut.size
     wide = w / h > 1.4
-    maxw, maxh = (760, 420) if wide else (560, 600)
+    maxw, maxh = (760, 420) if wide else ((420, 660) if w / h < 0.5 else (560, 600))
     s = min(maxw / w, maxh / h)
     cut = cut.resize((max(1, int(w * s)), max(1, int(h * s))), Image.LANCZOS)
     w, h = cut.size

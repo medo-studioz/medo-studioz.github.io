@@ -1,13 +1,68 @@
 [
- {"name":"tigger-choco-triple-brownie","url":"https://fitpoint.ee/image/cache/catalog/amix/ax_tigger-choco_60g_triple-brownie_3104_l-1000x1000w.jpeg"},
- {"name":"tigger-choco-marzipan-cake","url":"https://fitpoint.ee/image/cache/catalog/amix/ax_tigger-choco_60g_marzipan-cake_3102_l-1000x1000w.jpeg"},
- {"name":"tigger-zero-dark-choc-caramel","url":"https://amixstore.com/cdn/shop/files/AX_tigger_60g_chocolate.png"},
- {"name":"zero-hero-vanilla-almond","url":"https://ecombe.nahdionline.com/media/catalog/product/1/0/103556546_a49d74f3d30eddacc_98522.jpg"},
- {"name":"zero-hero-tropical-mango","url":"https://ecombe.nahdionline.com/media/catalog/product/1/0/103556538_a49df0e10f8452e63_56123.jpg"},
- {"name":"karbomax-blue-raspberry","url":"https://ecombe.nahdionline.com/media/catalog/product/1/0/103577021_a352a8e7db1b5a2a4_91884.jpg","crop":[250,180,490,1720]},
- {"name":"c5-hydration-pina-colada","url":"https://ecombe.nahdionline.com/media/catalog/product/1/0/103553652_a90b9babfae386eb1_82806.jpg","crop":[545,0,435,1482]},
- {"name":"carnimax-pina-colada","url":"https://ecombe.nahdionline.com/media/catalog/product/1/0/103576619_aef61b95b63fd089d_54272.jpg"},
- {"name":"iso-xp-banana","url":"https://ecombe.nahdionline.com/media/catalog/product/1/0/103881955_af6b292238471dd8e_79588.jpg"},
- {"name":"born-winner-slim-cookies-cream","url":"https://ecombe.nahdionline.com/media/catalog/product/1/0/102476819_64bfa48ada2d34056_3576.png"},
- {"name":"born-winner-deluxe-cookies-cream","url":"https://ecombe.nahdionline.com/media/catalog/product/1/0/102476798_64bfa4df225588a7a_97262.png"}
+ {
+  "name": "tigger-choco-triple-brownie",
+  "url": "https://fitpoint.ee/image/cache/catalog/amix/ax_tigger-choco_60g_triple-brownie_3104_l-1000x1000w.jpeg"
+ },
+ {
+  "name": "tigger-choco-marzipan-cake",
+  "url": "https://fitpoint.ee/image/cache/catalog/amix/ax_tigger-choco_60g_marzipan-cake_3102_l-1000x1000w.jpeg"
+ },
+ {
+  "name": "tigger-zero-dark-choc-caramel",
+  "url": "https://amixstore.com/cdn/shop/files/AX_tigger_60g_chocolate.png",
+  "crop": [
+   150,
+   350,
+   880,
+   322
+  ],
+  "redo": true
+ },
+ {
+  "name": "zero-hero-vanilla-almond",
+  "url": "https://ecombe.nahdionline.com/media/catalog/product/1/0/103556546_a49d74f3d30eddacc_98522.jpg"
+ },
+ {
+  "name": "zero-hero-tropical-mango",
+  "url": "https://ecombe.nahdionline.com/media/catalog/product/1/0/103556538_a49df0e10f8452e63_56123.jpg"
+ },
+ {
+  "name": "karbomax-blue-raspberry",
+  "url": "https://ecombe.nahdionline.com/media/catalog/product/1/0/103577021_a352a8e7db1b5a2a4_91884.jpg",
+  "crop": [
+   250,
+   180,
+   490,
+   1720
+  ],
+  "redo": true
+ },
+ {
+  "name": "c5-hydration-pina-colada",
+  "url": "https://ecombe.nahdionline.com/media/catalog/product/1/0/103553652_a90b9babfae386eb1_82806.jpg",
+  "crop": [
+   545,
+   0,
+   435,
+   1482
+  ],
+  "redo": true
+ },
+ {
+  "name": "carnimax-pina-colada",
+  "url": "https://ecombe.nahdionline.com/media/catalog/product/1/0/103576619_aef61b95b63fd089d_54272.jpg",
+  "redo": true
+ },
+ {
+  "name": "iso-xp-banana",
+  "url": "https://ecombe.nahdionline.com/media/catalog/product/1/0/103881955_af6b292238471dd8e_79588.jpg"
+ },
+ {
+  "name": "born-winner-slim-cookies-cream",
+  "url": "https://ecombe.nahdionline.com/media/catalog/product/1/0/102476819_64bfa48ada2d34056_3576.png"
+ },
+ {
+  "name": "born-winner-deluxe-cookies-cream",
+  "url": "https://ecombe.nahdionline.com/media/catalog/product/1/0/102476798_64bfa4df225588a7a_97262.png"
+ }
 ]
