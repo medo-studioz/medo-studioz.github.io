@@ -14,7 +14,7 @@ ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 OUT = os.path.join(ROOT, "perfect", "img", "products")
 BG = Image.open(os.path.join(HERE, "assets", "perfect_bg.png")).convert("RGBA").resize((1000, 1000))
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
-session = new_session(os.environ.get("REMBG_MODEL", "isnet-general-use"))
+session = new_session(os.environ.get("REMBG_MODEL", "birefnet-general"))
 
 def fetch(url):
     req = urllib.request.Request(url, headers=UA)
@@ -22,6 +22,18 @@ def fetch(url):
         im = Image.open(io.BytesIO(r.read())).convert("RGBA")
     white = Image.new("RGBA", im.size, (255, 255, 255, 255))
     return Image.alpha_composite(white, im).convert("RGB")
+
+def solid(cut):
+    """يسد أي فراغات داخل المنتج (عشان ما يطلع جزء منه شفاف)"""
+    import numpy as np
+    from scipy import ndimage
+    a = np.asarray(cut.getchannel("A")).copy()
+    m = a > 40
+    m = ndimage.binary_closing(m, structure=np.ones((5, 5)), iterations=2)
+    m = ndimage.binary_fill_holes(m)
+    a[m] = 255
+    cut.putalpha(Image.fromarray(a))
+    return cut
 
 def compose(cut):
     bbox = cut.getchannel("A").point(lambda a: 255 if a > 20 else 0).getbbox()
@@ -66,6 +78,7 @@ def main():
             if j.get("crop"):
                 cx, cy, cw, ch = j["crop"]; im = im.crop((cx, cy, cx + cw, cy + ch))
             cut = remove(im, session=session).convert("RGBA")
+            cut = solid(cut)
             compose(cut).save(dst, "WEBP", quality=90, method=6)
             print("OK", j["name"])
         except Exception as e:

@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install
-        run: pip install "rembg[cpu]" pillow
+        run: pip install "rembg[cpu]" pillow scipy
       - name: Make images
         run: python3 .github/scripts/product_images.py
       - name: Commit if changed
