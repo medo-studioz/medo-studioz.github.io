@@ -21,7 +21,7 @@ document.addEventListener("error",function(e){var i=e.target;if(i&&i.tagName==="
 <meta property="og:image" content="https://perfectsupplementsa.com/img/bn/iso.webp"><meta name="twitter:card" content="summary_large_image">
 <script>if(/github\.io$/.test(location.hostname))location.replace("https://perfectsupplementsa.com/"+location.search+location.hash);</script>
 <meta name="theme-color" content="#0b0b0d">
-<script>try{if(localStorage.getItem("ps_theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name=theme-color]').content="#f6f2ea";}}catch(e){}</script>
+<script>/* الوضع النهاري هو الأساسي، والليلي فقط لو الزائر اختاره */var psT=null;try{psT=localStorage.getItem("ps_theme")}catch(e){}if(psT!=="dark"){document.documentElement.dataset.theme="light";document.querySelector('meta[name=theme-color]').content="#f6f2ea";}</script>
 <script>(function(){var d=document.documentElement,c=navigator.connection||{},q=location.search,rm=false,lite,seen=false,k,t=new Date();
 try{rm=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
 lite=rm||/(^|&|\?)fx=lite/.test(q)||(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)||c.saveData||/2g/.test(c.effectiveType||"");
