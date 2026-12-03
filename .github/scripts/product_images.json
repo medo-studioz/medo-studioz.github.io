@@ -11,10 +11,10 @@
   "name": "tigger-zero-dark-choc-caramel",
   "url": "https://amixstore.com/cdn/shop/files/AX_tigger_60g_chocolate.png",
   "crop": [
-   150,
-   350,
-   880,
-   322
+   60,
+   240,
+   1100,
+   432
   ],
   "redo": true
  },
@@ -34,8 +34,7 @@
    180,
    490,
    1720
-  ],
-  "redo": true
+  ]
  },
  {
   "name": "c5-hydration-pina-colada",
@@ -45,13 +44,11 @@
    0,
    435,
    1482
-  ],
-  "redo": true
+  ]
  },
  {
   "name": "carnimax-pina-colada",
-  "url": "https://ecombe.nahdionline.com/media/catalog/product/1/0/103576619_aef61b95b63fd089d_54272.jpg",
-  "redo": true
+  "url": "https://ecombe.nahdionline.com/media/catalog/product/1/0/103576619_aef61b95b63fd089d_54272.jpg"
  },
  {
   "name": "iso-xp-banana",
