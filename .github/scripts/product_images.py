@@ -19,7 +19,9 @@ session = new_session(os.environ.get("REMBG_MODEL", "isnet-general-use"))
 def fetch(url):
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=60) as r:
-        return Image.open(io.BytesIO(r.read())).convert("RGB")
+        im = Image.open(io.BytesIO(r.read())).convert("RGBA")
+    white = Image.new("RGBA", im.size, (255, 255, 255, 255))
+    return Image.alpha_composite(white, im).convert("RGB")
 
 def compose(cut):
     bbox = cut.getchannel("A").point(lambda a: 255 if a > 20 else 0).getbbox()
