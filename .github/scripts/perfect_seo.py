@@ -144,7 +144,7 @@ def head(title, desc, canon, image, ld):
 <link rel="icon" href="/img/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
-<style>{CSS}</style>{lds}</head><body>
+<style>{CSS}</style>{lds}<script>/* Microsoft Clarity */try{{if(localStorage.getItem("ps_notrack")!=="1"&&!/[?&]notrack=1/.test(location.search)){{(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}})(window,document,"clarity","script","zn6teful4b")}}}}catch(e){{}}</script></head><body>
 <header><div class="wrap"><a class="brand" href="/"><img src="/img/mark.webp" alt="بيرفكت سبلمنت"><div><b>PERFECT SUPPLEMENT</b><small>مكملات غذائية – {CITY}</small></div></a>
 <a class="btn gh" href="/#shop">كل المنتجات</a></div></header>
 <main class="wrap">"""
