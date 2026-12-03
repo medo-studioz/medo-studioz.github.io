@@ -264,6 +264,11 @@ def build(data):
                        "availability": "https://schema.org/" + ("InStock" if instock else "OutOfStock"),
                        "itemCondition": "https://schema.org/NewCondition", "seller": store_ref,
                        "availableDeliveryMethod": "https://schema.org/OnSitePickup",
+                       "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "SA",
+                                                   "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+                                                   "merchantReturnDays": 3, "returnMethod": "https://schema.org/ReturnInStore",
+                                                   "returnFees": "https://schema.org/FreeReturn", "refundType": "https://schema.org/ExchangeRefund",
+                                                   "itemCondition": "https://schema.org/NewCondition"},
                        "shippingDetails": {"@type": "OfferShippingDetails", "doesNotShip": True,
                                            "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "SA"}}}},
             {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -297,7 +302,7 @@ def build(data):
   <div class="ctas"><a class="btn gold" href="/?p={e(p['id'])}#shop">اطلبه من المتجر</a><a class="btn wa" href="{e(wa)}" target="_blank" rel="noopener">{WA_SVG} احجزه واتساب</a></div>
   {f'<div class="box"><h2>عن المنتج</h2><p class="desc">{e(p.get("description"))}</p></div>' if p.get('description') else ''}
   {opts}{nut_html}{secs}{rev_html}
-  <div class="box"><div class="pick"><span class="ic">📍</span><div><b>استلام من الفرع في {CITY}</b><br><span style="color:var(--mut)">{e(S.get('address'))}<br>احجز طلبك من الموقع أو الواتساب، واستلمه وادفع في الفرع.</span></div></div></div>
+  <div class="box"><div class="pick"><span class="ic">📍</span><div><b>استلام من الفرع في {CITY}</b><br><span style="color:var(--mut)">{e(S.get('address'))}<br>احجز طلبك من الموقع أو الواتساب، واستلمه وادفع في الفرع.<br>الاستبدال خلال ٣ أيام إذا العلبة مقفولة (بدون استرجاع فلوس).</span></div></div></div>
  </div>
 </section>
 <h2 class="sec-h">منتجات ممكن تعجبك</h2>
