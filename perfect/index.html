@@ -264,7 +264,8 @@ footer .f{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;ali
  .modal .box{grid-template-columns:minmax(0,1fr);width:100%;height:100dvh;max-height:100dvh;border-radius:0;border:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
  .modal .box>*{min-width:0}
  .modal .mi{position:relative}.modal .mi img#mimg{max-height:44svh;min-height:0}
- .modal .mb{padding:1.1rem 1rem 0;gap:.85rem}
+ .modal .mb{padding:1.1rem 1rem calc(6rem + env(safe-area-inset-bottom));gap:.85rem}
+ .modal .box{scrollbar-width:none}.modal .box::-webkit-scrollbar{display:none}
  .modal .mb h2{font-size:1.35rem!important;line-height:1.4}
  .modal [data-close]{position:fixed;top:calc(.7rem + env(safe-area-inset-top));left:.7rem;z-index:6;width:44px;height:44px;border-radius:50%;background:rgba(10,10,12,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);font-size:1.5rem}
  .modal .opts button{min-height:44px}
@@ -364,7 +365,7 @@ a,button,.btn,[data-id]{touch-action:manipulation;-webkit-tap-highlight-color:tr
 .ri img{width:52px;height:52px;border-radius:10px;object-fit:contain;background:#0f0f12;cursor:pointer}
 .ri .rn{font-size:.86rem;font-weight:700;cursor:pointer;line-height:1.35}.ri small{display:block;color:var(--gold);font-family:Cairo;font-weight:800}
 .ri button{width:38px;height:38px;border-radius:10px;border:1px solid rgba(212,162,69,.5);background:rgba(212,162,69,.12);font-weight:900;font-size:1.1rem}
-@media(max-width:720px){.mbuy{position:sticky;bottom:0;z-index:3;background:var(--bg2);margin:0 -1rem;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));border-top:1px solid var(--line);box-shadow:0 -12px 24px -14px rgba(0,0,0,.9)}}
+@media(max-width:720px){.modal.on .mbuy{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg2);margin:0;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));border-top:1px solid var(--line);box-shadow:0 -12px 24px -14px rgba(0,0,0,.9)}}
 .rv-item{border-bottom:1px solid var(--line);padding:.6rem 0}.rv-item:last-child{border:0}.rv-item b{font-size:.9rem}.rv-item small{color:var(--mut);margin-inline-start:.4rem}
 .rstar{display:flex;gap:.2rem;direction:ltr;justify-content:flex-end}.rstar button{font-size:1.7rem;color:#555}.rstar button.on{color:var(--star)}
 .pbox{display:block!important;width:min(480px,100%)!important;padding:1.4rem}
