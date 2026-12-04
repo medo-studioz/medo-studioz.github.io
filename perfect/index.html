@@ -1581,7 +1581,9 @@ try{const B=location.origin+"/",ld={"@context":"https://schema.org","@type":"Ite
     image:/^https?:/.test(x.image||"")?x.image:B+String(x.image||"").replace(/^\//,""),description:x.description||x.short||x.name,
     brand:{"@type":"Brand",name:String(x.brand||"").split("•").pop().trim()||"Perfect Supplement"},
     offers:{"@type":"Offer",price:String(x.price),priceCurrency:"SAR",availability:"https://schema.org/"+(x.in_stock===false?"OutOfStock":"InStock"),
-      seller:{"@id":"https://perfectsupplementsa.com/#store"},availableDeliveryMethod:"https://schema.org/OnSitePickup"}}}))};
+      seller:{"@id":"https://perfectsupplementsa.com/#store"},availableDeliveryMethod:"https://schema.org/OnSitePickup",itemCondition:"https://schema.org/NewCondition",
+      hasMerchantReturnPolicy:{"@type":"MerchantReturnPolicy",applicableCountry:"SA",returnPolicyCategory:"https://schema.org/MerchantReturnFiniteReturnWindow",merchantReturnDays:3,returnMethod:"https://schema.org/ReturnInStore",returnFees:"https://schema.org/FreeReturn",refundType:"https://schema.org/ExchangeRefund",itemCondition:"https://schema.org/NewCondition"},
+      shippingDetails:{"@type":"OfferShippingDetails",doesNotShip:true,shippingDestination:{"@type":"DefinedRegion",addressCountry:"SA"}}}}}))};
   const sc=document.createElement("script");sc.type="application/ld+json";sc.textContent=JSON.stringify(ld);document.head.appendChild(sc);}catch(e){}
 const wa=(t)=>`https://wa.me/${S.whatsapp}${t?`?text=${encodeURIComponent(t)}`:""}`;
 const catName=id=>(D.categories.find(c=>c.id===id)||{}).name||"";
