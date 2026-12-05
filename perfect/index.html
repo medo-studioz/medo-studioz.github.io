@@ -1023,13 +1023,17 @@ const psErr = e => {
 /* ---------- طبقة البيانات: Supabase أو وضع التجربة ---------- */
 /* عداد الزيارات والضغطات (بدون بيانات شخصية) */
 const PST=(()=>{const L=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
-  const off=()=>/admin\.html/.test(location.pathname)||L("ps_notrack")==="1"||/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)||!PS_CONFIG.SUPABASE_URL;
+  const off=()=>/admin\.html/.test(location.pathname)||L("ps_notrack")==="1"||/bot|crawl|spider|slurp|lighthouse|headless|inspection|preview|render|facebookexternalhit|bytespider|petal|yandex|gptbot|claude|google-|adsbot|mediapartners|apis-google/i.test(navigator.userAgent)||navigator.webdriver||!PS_CONFIG.SUPABASE_URL;
   let vid=L("ps_vid");if(!vid){vid=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-6);L("ps_vid",vid)}
   const dev=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?"m":"d",once={};
   function src(){const q=new URLSearchParams(location.search),u=q.get("utm_source")||q.get("src");if(u)return u.toLowerCase().slice(0,40);
     let h="";try{h=document.referrer?new URL(document.referrer).hostname:""}catch(e){}if(!h||h===location.hostname)return null;
     const m=[["google","google"],["bing","bing"],["instagram","instagram"],["snapchat","snapchat"],["tiktok","tiktok"],["facebook","facebook"],["t.co","x"],["twitter","x"],["whatsapp","whatsapp"],["youtube","youtube"],["yahoo","yahoo"],["duckduckgo","duckduckgo"]].find(x=>h.includes(x[0]));return m?m[1]:h.slice(0,40)}
+  /* ما نحسب الزيارة إلا لما الزائر يتفاعل (لمس/تمرير/ماوس) عشان روبوتات البحث ما تنحسب */
+  let human=false;const Q=[];const go=()=>{if(human)return;human=true;Q.splice(0).forEach(f=>f())};
+  ["pointerdown","touchstart","scroll","keydown","mousemove","wheel"].forEach(e=>addEventListener(e,go,{once:true,passive:true}));
   function t(ev,pid,o){try{if(off())return;const k=ev+"|"+(pid||"");if(once[k]&&ev!=="cart_add")return;once[k]=1;
+    if(!human){Q.push(()=>{once[k]=0;t(ev,pid,o)});return}
     fetch(PS_CONFIG.SUPABASE_URL+"/rest/v1/ps_events",{method:"POST",keepalive:true,headers:{apikey:PS_CONFIG.SUPABASE_ANON_KEY,Authorization:"Bearer "+PS_CONFIG.SUPABASE_ANON_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},
       body:JSON.stringify(Object.assign({ev,pid:pid?String(pid).slice(0,80):null,sid:vid,dev,path:location.pathname.slice(0,200)},o||{}))}).catch(()=>{})}catch(e){}}
   if(new URLSearchParams(location.search).get("notrack")==="1")L("ps_notrack","1");

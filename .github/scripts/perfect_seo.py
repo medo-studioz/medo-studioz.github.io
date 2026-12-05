@@ -153,13 +153,14 @@ def tracker():
     page = open(os.path.join(ROOT, "index.html"), encoding="utf8").read()
     url = re.search(r'SUPABASE_URL:\s*"([^"]+)"', page).group(1)
     key = re.search(r'SUPABASE_ANON_KEY:\s*"([^"]+)"', page).group(1)
-    return ("<script>(function(){try{if(/bot|crawl|spider|headless/i.test(navigator.userAgent)||localStorage.getItem('ps_notrack')==='1')return;"
+    return ("<script>(function(){try{if(/bot|crawl|spider|slurp|lighthouse|headless|inspection|preview|render|facebookexternalhit|bytespider|petal|yandex|gptbot|claude|google-|adsbot|mediapartners|apis-google/i.test(navigator.userAgent)||navigator.webdriver||localStorage.getItem('ps_notrack')==='1')return;"
       "var v=localStorage.getItem('ps_vid');if(!v){v=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-6);localStorage.setItem('ps_vid',v)}"
       "var h='';try{h=document.referrer?new URL(document.referrer).hostname:''}catch(e){}"
       "var m=[['google','google'],['bing','bing'],['instagram','instagram'],['snapchat','snapchat'],['tiktok','tiktok'],['facebook','facebook'],['whatsapp','whatsapp'],['t.co','x']].filter(function(x){return h.indexOf(x[0])>-1})[0];"
       "var src=h&&h!==location.hostname?(m?m[1]:h.slice(0,40)):null,d=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'m':'d',"
+      "H=false,Q=[],go=function(){if(H)return;H=true;Q.splice(0).forEach(function(f){f()})};['pointerdown','touchstart','scroll','keydown','mousemove','wheel'].forEach(function(e){addEventListener(e,go,{once:true,passive:true})});var "
       "K=%s,U=%s,b=function(ev,pid,o){var x={ev:ev,pid:pid||null,sid:v,dev:d,path:location.pathname.slice(0,200)};for(var k in o)x[k]=o[k];"
-      "fetch(U+'/rest/v1/ps_events',{method:'POST',keepalive:true,headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(x)}).catch(function(){})};"
+      "if(!H){Q.push(function(){b(ev,pid,o)});return}fetch(U+'/rest/v1/ps_events',{method:'POST',keepalive:true,headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(x)}).catch(function(){})};"
       "var f=!sessionStorage.getItem('ps_vs');sessionStorage.setItem('ps_vs','1');if(f)b('visit',null,{src:src});"
       "var pe=document.getElementById('pspid'),pid=pe?pe.title:null;if(pid)b('product',pid,{});"
       "document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;var u=a.getAttribute('href');"
