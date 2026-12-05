@@ -259,7 +259,7 @@ def build(data):
             "@context": "https://schema.org", "@type": "Product", "name": name, "image": [abs_img(x) for x in imgs],
             "description": base_desc or name, "sku": p["id"],
             "brand": {"@type": "Brand", "name": (str(p.get("brand") or "").split("•")[-1].strip() or "Perfect Supplement")},
-            "category": cat.get("name") or "مكملات غذائية",
+            "category": "Health & Beauty > Health Care > Fitness & Nutrition",
             "offers": {"@type": "Offer", "url": url, "price": str(p["price"]), "priceCurrency": "SAR",
                        "availability": "https://schema.org/" + ("InStock" if instock else "OutOfStock"),
                        "itemCondition": "https://schema.org/NewCondition", "seller": store_ref,
