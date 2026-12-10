@@ -6,7 +6,7 @@
 (function(){var t=new Image;t.onerror=function(){window.NOWEBP=1;document.documentElement.className+=" nowebp"};t.src="data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA";
 document.addEventListener("error",function(e){var i=e.target;if(i&&i.tagName==="IMG"&&/\.webp(\?|$)/.test(i.src)&&!i.dataset.fb){i.dataset.fb=1;i.src=i.src.replace(/\.webp(?=\?|$)/,/\/mark\.webp/.test(i.src)?".png":".jpg")}},true)})();</script>
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://cdn.jsdelivr.net https://*.moyasar.com https://static.cloudflareinsights.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.moyasar.com; font-src 'self' data: https://fonts.gstatic.com https://*.moyasar.com; img-src 'self' data: blob: https:; connect-src 'self' https://challenges.cloudflare.com https://sfvttxcivlidsnwvizmc.supabase.co wss://sfvttxcivlidsnwvizmc.supabase.co https://cdn.jsdelivr.net https://*.moyasar.com https://cloudflareinsights.com https://*.clarity.ms https://c.bing.com; frame-src https://www.google.com https://challenges.cloudflare.com https://*.moyasar.com https://*.apple.com; form-action 'self' https://*.moyasar.com; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://cdn.jsdelivr.net https://*.moyasar.com https://static.cloudflareinsights.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.moyasar.com; font-src 'self' data: https://fonts.gstatic.com https://*.moyasar.com; img-src 'self' data: blob: https:; connect-src 'self' https://challenges.cloudflare.com https://sfvttxcivlidsnwvizmc.supabase.co wss://sfvttxcivlidsnwvizmc.supabase.co https://cdn.jsdelivr.net https://*.moyasar.com https://cloudflareinsights.com https://*.clarity.ms https://c.bing.com https://get.geojs.io; frame-src https://www.google.com https://challenges.cloudflare.com https://*.moyasar.com https://*.apple.com; form-action 'self' https://*.moyasar.com; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 
@@ -1038,7 +1038,11 @@ const PST=(()=>{const L=(k,v)=>{try{if(v===undefined)return localStorage.getItem
       body:JSON.stringify(Object.assign({ev,pid:pid?String(pid).slice(0,80):null,sid:vid,dev,path:location.pathname.slice(0,200)},o||{}))}).catch(()=>{})}catch(e){}}
   if(new URLSearchParams(location.search).get("notrack")==="1")L("ps_notrack","1");
   let first=false;try{first=!sessionStorage.getItem("ps_vs");sessionStorage.setItem("ps_vs","1")}catch(e){}
-  if(first)t("visit",null,{src:src()});
+  /* الدولة والمدينة التقريبية من عنوان الإنترنت (بدون بيانات شخصية) */
+  async function geo(){try{const c=sessionStorage.getItem("ps_geo");if(c)return JSON.parse(c)}catch(e){}
+    try{const ac=new AbortController();setTimeout(()=>ac.abort(),3000);const j=await (await fetch("https://get.geojs.io/v1/ip/geo.json",{signal:ac.signal})).json();
+      const g={country:String(j.country_code||"").slice(0,2)||null,city:String(j.city||"").slice(0,60)||null};try{sessionStorage.setItem("ps_geo",JSON.stringify(g))}catch(e){}return g}catch(e){return {}}}
+  if(first&&!off()){const s0=src();geo().then(g=>t("visit",null,Object.assign({src:s0},g)))}
   document.addEventListener("click",e=>{const a=e.target.closest("a[href],[data-calc]");if(!a)return;const h=a.getAttribute("href")||"";
     if(a.hasAttribute("data-calc"))t("calc");else if(/wa\.me|whatsapp/.test(h))t("wa");else if(/^tel:/.test(h))t("call");else if(/maps\.app|google\.[a-z.]+\/maps|goo\.gl\/maps/.test(h))t("map");},true);
   return t})();

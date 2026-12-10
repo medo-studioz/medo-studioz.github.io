@@ -506,6 +506,10 @@ const PSData = (() => {
       if (r.error) { const m = r.error.message || ""; throw new Error(/function|schema cache/i.test(m) ? "الإحصائيات تحتاج تفعيل في قاعدة البيانات (ملف SQL)" : /not_admin/.test(m) ? "هذا الحساب ما عنده صلاحية" : m); }
       return r.data || {};
     },
+    async geo(days) {
+      if (!live) return { countries: [], cities: [] };
+      try { const c = await client(); const r = await c.rpc("ps_geo", { p_days: days }); return r.error ? { countries: [], cities: [] } : (r.data || {}); } catch (e) { return { countries: [], cities: [] }; }
+    },
     async resetCustPass(phone, pass) {
       if (!live) { const d = local(), cu = d.customers.find(x => x.phone === phoneNorm(phone)); if (!cu) throw new Error("ما لقينا عميل بهالرقم"); cu.pass = pass; saveLocal(d); return; }
       const c = await client(); const r = await c.rpc("admin_reset_password", { p_phone: phoneNorm(phone), p_pass: pass });
@@ -1243,9 +1247,11 @@ function updPending(R){const n=R.filter(r=>!r.approved).length;$("#revC").hidden
 let stD=7;
 async function vStats(){
   $("#view").innerHTML=`<div class="empty">لحظة…</div>`;
-  let R;try{R=await PSData.stats(stD);}catch(e){$("#view").innerHTML=`<div class="empty">${esc(e.message)}</div>`;return;}
+  let R,G;try{[R,G]=await Promise.all([PSData.stats(stD),PSData.geo(stD)]);}catch(e){$("#view").innerHTML=`<div class="empty">${esc(e.message)}</div>`;return;}
   const T=R.totals||{},n=k=>(T[k]&&T[k].n)||0,u=k=>(T[k]&&T[k].u)||0,P=id=>D.products.find(x=>x.id===id);
   const SRC={google:"قوقل",bing:"بينق",instagram:"انستقرام",snapchat:"سناب شات",tiktok:"تيك توك",facebook:"فيسبوك",x:"إكس",whatsapp:"واتساب",youtube:"يوتيوب",direct:"مباشر / رابط محفوظ"};
+  G=G||{};const CITY={Riyadh:"الرياض",Jeddah:"جدة",Mecca:"مكة المكرمة",Makkah:"مكة المكرمة",Medina:"المدينة المنورة","Al Madinah":"المدينة المنورة",Madinah:"المدينة المنورة",Dammam:"الدمام",Khobar:"الخبر","Al Khobar":"الخبر",Dhahran:"الظهران",Taif:"الطائف","Ta'if":"الطائف",Tabuk:"تبوك",Buraydah:"بريدة",Abha:"أبها","Khamis Mushait":"خميس مشيط",Hail:"حائل","Ha'il":"حائل",Yanbu:"ينبع",Jazan:"جازان",Najran:"نجران","Al Hofuf":"الأحساء",Hofuf:"الأحساء",Jubail:"الجبيل","Al Jubail":"الجبيل",Qatif:"القطيف",Unaizah:"عنيزة",Rabigh:"رابغ"};
+  const cName=c=>{try{return new Intl.DisplayNames(["ar"],{type:"region"}).of(c)}catch(e){return c}};
   const steps=[["visit","دخلوا الموقع"],["product","فتحوا منتج"],["cart_add","أضافوا للسلة"],["checkout","ضغطوا زر الحجز"],["order_wa","أرسلوا حجز على الواتساب"]];
   const top=u("visit")||1,days=R.days||[],mx=Math.max(1,...days.map(d=>d.u));
   const srcs=Object.entries(R.src||{}).sort((a,b)=>b[1]-a[1]),dv=R.dev||{},dvT=(dv.m||0)+(dv.d||0)||1;
@@ -1257,6 +1263,8 @@ async function vStats(){
    <div class="cards" style="grid-template-columns:repeat(4,1fr)"><div class="kpi"><b>${num(u("wa"))}</b><span>ضغطوا واتساب</span></div><div class="kpi"><b>${num(u("call"))}</b><span>ضغطوا اتصال</span></div><div class="kpi"><b>${num(u("map"))}</b><span>فتحوا موقع المحل</span></div><div class="kpi"><b>${num(u("calc"))}</b><span>فتحوا حاسبة السعرات</span></div></div>
    ${days.length>1?`<h3 style="margin:.4rem 0 .6rem">الزوار كل يوم</h3><div style="display:flex;align-items:flex-end;gap:4px;height:120px;margin-bottom:1.4rem;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.8rem">${days.map(d=>`<div title="${esc(d.d)}: ${d.u}" style="flex:1;background:var(--gold,#e7b84f);border-radius:4px 4px 0 0;height:${Math.max(4,d.u/mx*100)}%"></div>`).join("")}</div>`:""}
    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-bottom:1.4rem">
+    <div class="kpi"><b style="font-size:1rem">المدن</b>${(G.cities||[]).length?G.cities.map(x=>`<div style="display:flex;justify-content:space-between;padding:.25rem 0;border-bottom:1px solid var(--line)"><span>${esc(CITY[x.k]||x.k)}</span><b>${num(x.u)}</b></div>`).join(""):`<span>ما فيه بيانات للحين</span>`}</div>
+    <div class="kpi"><b style="font-size:1rem">الدول</b>${(G.countries||[]).length?G.countries.map(x=>`<div style="display:flex;justify-content:space-between;padding:.25rem 0;border-bottom:1px solid var(--line)"><span>${esc(x.k==="?"?"غير معروف":cName(x.k))}</span><b>${num(x.u)}</b></div>`).join(""):`<span>ما فيه بيانات للحين</span>`}</div>
     <div class="kpi"><b style="font-size:1rem">من وين جوا</b>${srcs.length?srcs.map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:.25rem 0;border-bottom:1px solid var(--line)"><span>${esc(SRC[k]||k)}</span><b>${num(v)}</b></div>`).join(""):`<span>ما فيه بيانات للحين</span>`}</div>
     <div class="kpi"><b style="font-size:1rem">الأجهزة</b><div style="display:flex;justify-content:space-between;padding:.25rem 0"><span>📱 جوال</span><b>${num(dv.m||0)} (${num(Math.round((dv.m||0)/dvT*100))}٪)</b></div><div style="display:flex;justify-content:space-between;padding:.25rem 0"><span>💻 كمبيوتر</span><b>${num(dv.d||0)} (${num(Math.round((dv.d||0)/dvT*100))}٪)</b></div></div></div>
    <h3 style="margin:.4rem 0 .6rem">المنتجات</h3>
