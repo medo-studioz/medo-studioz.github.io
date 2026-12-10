@@ -1277,13 +1277,31 @@ async function vCustomers(){
   const oc=id=>D.orders.filter(o=>o.user_id===id&&o.status!=="cancel");
   $("#view").innerHTML=`<div class="cards" style="grid-template-columns:repeat(3,1fr)"><div class="kpi"><b>${num(CU.length)}</b><span>عميل مسجّل</span></div>
    <div class="kpi"><b>${num(CU.reduce((a,c)=>a+(+c.points||0),0))}</b><span>نقاط عند العملاء</span></div><div class="kpi"><b>${num(D.orders.filter(o=>o.user_id).length)}</b><span>طلب من عملاء مسجّلين</span></div></div>
-   ${CU.length?`<table><thead><tr><th>العميل</th><th>الجوال</th><th class="hm">الهدف</th><th>الطلبات</th><th>النقاط</th><th></th></tr></thead><tbody>
+   ${CU.length?`<div class="bar"><input id="cuQ" placeholder="دوّر بالاسم أو رقم الجوال"></div><table><thead><tr><th>العميل</th><th>الجوال</th><th class="hm">الهدف</th><th>الطلبات</th><th>النقاط</th><th></th></tr></thead><tbody>
    ${CU.map(c=>`<tr data-id="${c.id}"><td class="ci"><b>${esc(c.name||"—")}</b></td><td dir="ltr" style="text-align:right">${esc(String(c.phone||"").replace(/^966/,"0"))}</td>
     <td class="hm" style="font-size:.85rem;color:var(--mut)">${c.fit&&c.fit.goal&&typeof PSPlan!=="undefined"&&PSPlan.GOAL[c.fit.goal]?esc(PSPlan.GOAL[c.fit.goal].name)+" • "+num(c.fit.weight)+" كجم":"—"}</td>
     <td>${num(oc(c.id).length)} • ${num(oc(c.id).reduce((a,o)=>a+(+o.total),0))}${sar}</td><td><input type="number" value="${c.points}" data-p style="max-width:110px"></td>
-    <td class="ac"><div class="acts"><button class="btn gh sm" data-s>حفظ النقاط</button>${c.phone?`<button class="btn gh sm" data-rp>كلمة مرور جديدة</button>`:""}${c.phone?`<a class="btn gh sm" target="_blank" href="https://wa.me/${esc(c.phone)}">واتساب</a>`:""}</div></td></tr>`).join("")}</tbody></table>`
+    <td class="ac"><div class="acts"><button class="btn gh sm" data-store title="سجّل شراء من المحل ويتفعّل برنامجه شهر">🏪 شراء من المحل</button><button class="btn gh sm" data-s>حفظ النقاط</button>${c.phone?`<button class="btn gh sm" data-rp>كلمة مرور جديدة</button>`:""}${c.phone?`<a class="btn gh sm" target="_blank" href="https://wa.me/${esc(c.phone)}">واتساب</a>`:""}</div></td></tr>`).join("")}</tbody></table>`
    :`<div class="empty">ما فيه عملاء مسجّلين للحين. العملاء يسوون حساب من زر 👤 في الموقع.</div>`}`;
-  $("#view").querySelectorAll("tr[data-id]").forEach(tr=>{tr.querySelector("[data-s]").onclick=async()=>{const v=Math.max(0,parseInt(tr.querySelector("[data-p]").value)||0);
+  const q=$("#cuQ");if(q)q.oninput=()=>{const v=q.value.trim().replace(/^0/,"");$("#view").querySelectorAll("tr[data-id]").forEach(tr=>{tr.style.display=!v||tr.textContent.replace(/\s/g,"").includes(v.replace(/\s/g,""))?"":"none";});};
+  $("#view").querySelectorAll("tr[data-id]").forEach(tr=>{
+    tr.querySelector("[data-store]").onclick=()=>{const cu=CU.find(x=>x.id===tr.dataset.id);if(!cu)return;
+      const old=tr.nextElementSibling;if(old&&old.classList.contains("stf")){old.remove();return;}
+      const f=document.createElement("tr");f.className="stf";
+      f.innerHTML=`<td colspan="6"><div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;padding:.4rem 0">
+        <b>شراء من المحل لـ ${esc(cu.name||"العميل")}:</b>
+        <select data-sp style="min-width:220px">${D.products.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select>
+        <input data-sa type="number" min="0" step="0.01" placeholder="المبلغ" style="max-width:120px">
+        <button class="btn red sm" data-sv>سجّل وفعّل البرنامج</button></div>
+        <small style="color:var(--mut)">ينحفظ كطلب مكتمل باسم العميل، ويتفعّل له البرنامج المجاني ٣٠ يوم من اليوم.</small></td>`;
+      tr.after(f);const sp=f.querySelector("[data-sp]"),sa=f.querySelector("[data-sa]");
+      const setP=()=>{const p=D.products.find(x=>x.id===sp.value);sa.value=p?p.price:"";};setP();sp.onchange=setP;
+      f.querySelector("[data-sv]").onclick=async e=>{const p=D.products.find(x=>x.id===sp.value),amt=Math.max(0,+sa.value||0);if(!p)return;
+        e.target.disabled=true;try{const o={customer:cu.name||"عميل",phone:cu.phone||"",user_id:cu.id,items:[{id:p.id,name:p.name,qty:1,price:amt}],subtotal:amt,total:amt,
+          status:"done",payment:"store",paid:true,method:"شراء من المحل",notes:"سجّله الموظف من لوحة التحكم",created_at:new Date().toISOString()};
+          await PSData.save("orders",o);D.orders.unshift(o);toast("انسجل الشراء وتفعّل البرنامج شهر ✓");vCustomers();}
+        catch(er){say(er.message);e.target.disabled=false;}};};
+    tr.querySelector("[data-s]").onclick=async()=>{const v=Math.max(0,parseInt(tr.querySelector("[data-p]").value)||0);
     await PSData.update("customers",tr.dataset.id,{points:v});toast("انحفظت النقاط ✓");};
     const rp=tr.querySelector("[data-rp]");if(rp)rp.onclick=async()=>{const cu=CU.find(x=>x.id===tr.dataset.id);if(!cu)return;
       const tmp=String(100000+(crypto.getRandomValues(new Uint32Array(1))[0]%900000))+String.fromCharCode(97+(crypto.getRandomValues(new Uint8Array(1))[0]%26));
