@@ -1958,7 +1958,13 @@ const PLANS_ON=S.plans_enabled!=="false";
 if(!PLANS_ON){$("#calcSec").remove();document.querySelectorAll("[data-calc],[data-prog]").forEach(b=>b.remove());}
 let FIT=(()=>{try{return JSON.parse(localStorage.getItem("ps_fit")||"null")||{}}catch(e){return{}}})();
 if(ME&&ME.fit&&ME.fit.consent)FIT=ME.fit;
-const unlocked=()=>!!ME&&ME.orders.some(o=>S.plans_unlock==="any"?o.status!=="cancel":o.status==="done");
+/* البرنامج يفتح ٣٠ يوم من آخر طلب مكتمل أو مدفوع، ويتجدد مع كل شراء */
+const PLAN_DAYS=30;
+const qualOrders=()=>ME?ME.orders.filter(o=>o.status!=="cancel"&&(S.plans_unlock==="any"||o.status==="done"||o.paid===true)):[];
+const lastQual=()=>{const L=qualOrders().map(o=>o.created_at).filter(Boolean).sort();return L.length?L[L.length-1]:null};
+const planEnds=()=>{const d=lastQual();return d?new Date(new Date(d).getTime()+PLAN_DAYS*864e5):null};
+const unlocked=()=>{const e=planEnds();return !!e&&e.getTime()>Date.now()};
+const expired=()=>qualOrders().length>0&&!unlocked();
 const fullOpen=id=>{$(id).classList.add("on");document.body.style.overflow="hidden";$(id).scrollTop=0;};
 const fullClose=()=>{document.querySelectorAll(".full").forEach(x=>x.classList.remove("on"));document.body.style.overflow="";};
 document.addEventListener("click",e=>{if(e.target.closest("[data-fclose]"))fullClose();if(e.target.closest("[data-calc]")){closeAll();fullClose();openCalc();}if(e.target.closest("[data-prog]")){closeAll();fullClose();openProg();}});
@@ -2008,7 +2014,7 @@ function calcNext(){
   if(CS===3){const hs=[...document.querySelectorAll(".hl input:checked")].map(i=>i.value);if(!hs.length){toast("اختار اللي ينطبق عليك، أو «ما عندي شي من هذا»");return;}CF.health=hs.filter(x=>x!=="none");CF.hOk=true;}
   if(CS===4){CF.consent=new Date().toISOString();CF.adj=FIT.adj||0;CF.start=FIT.start||{weight:CF.weight,at:new Date().toISOString()};
     if(FIT.weight&&FIT.weight!==CF.weight&&!FIT.start)CF.start={weight:CF.weight,at:new Date().toISOString()};
-    FIT=Object.assign({},CF);persistFit();}
+    if(unlocked())CF.cycle=lastQual();FIT=Object.assign({},CF);persistFit();}
   CS++;drawCalc();}
 function resultHTML(){const t=PSPlan.calc(FIT),R=PSPlan.recommend(D.products,FIT,t),doc=PSPlan.needsDoctor(FIT.health);
   const tot=R.list.reduce((a,x)=>a+(+x.p.price),0);
@@ -2023,6 +2029,7 @@ function resultHTML(){const t=PSPlan.calc(FIT),R=PSPlan.recommend(D.products,FIT
      +`<button class="btn red" id="addAll">أضف الكل للسلة (${num(tot)} ريال)</button>`:`<p style="color:var(--mut)">ما لقينا منتج متوفر يناسب هدفك الحين، كلمنا واتساب ونرشح لك.</p>`}
    ${R.skipped.length?`<details style="color:var(--mut);font-size:.85rem"><summary>منتجات استبعدناها عشان حالتك (${num(R.skipped.length)})</summary>${R.skipped.map(x=>`<p>• ${esc(x.p.name)}: ${esc(x.reason)}</p>`).join("")}</details>`:""}
    <div class="unlock">${unlocked()?`<b>🎁 برنامجك المجاني جاهز</b><p style="color:var(--mut)">تمرين وكارديو وجدول أكل مبني على أرقامك.</p><button class="btn red" data-prog>افتح برنامجي</button>`
+     :ME&&expired()?`<b>⏳ برنامجك انتهى بتاريخ ${PSU.date(planEnds().toISOString())}</b><p style="color:var(--mut)">البرنامج يشتغل شهر من آخر طلب. اطلب أي منتج ويتجدد لك شهر جديد بجدول جديد على أرقامك الجديدة، وتقدمك محفوظ.</p>`
      :ME?`<b>🎁 برنامج تمرين + كارديو + جدول أكل مجاني</b><p style="color:var(--mut)">${S.plans_unlock==="any"?"اطلب أي منتج":"اطلب أي منتج، ولما تستلمه"} يتفعل لك برنامج كامل مبني على أرقامك، ويتحدث كل شهر.</p>`
      :`<b>🎁 احفظ نتيجتك وخذ برنامج مجاني</b><p style="color:var(--mut)">سوِّ حساب برقم جوالك، واطلب أي منتج، ويتفعل لك برنامج تمرين وأكل كامل يتحدث كل شهر.</p><button class="btn ghost" data-accsign>سوِّ حسابي</button>`}</div>
    <div class="fnav"><button class="btn ghost" data-redo>عدّل بياناتي</button><button class="btn ghost" data-fclose>تم</button></div>
@@ -2038,6 +2045,13 @@ let PT=0;
 function openProg(){
   if(!FIT.consent){openCalc();return;}
   if(!unlocked()){CS=5;drawCalc();fullOpen("#calcM");return;}
+  const lq=lastQual();
+  if(FIT.cycle!==lq){
+    /* شهر جديد: لازم يحدّث بياناته، إلا لو عبّاها قبل الطلب بأيام قليلة */
+    const fresh=!FIT.cycle&&FIT.consent&&(new Date(lq)-new Date(FIT.consent))<7*864e5;
+    if(fresh){FIT.cycle=lq;persistFit();}
+    else{CF=Object.assign({sex:"m",days:3,place:"gym",level:"beg",job:"desk",goal:"",health:[]},FIT);delete CF.consent;CS=0;drawCalc();fullOpen("#calcM");
+      toast("🎉 تجدد برنامجك لشهر جديد! حدّث وزنك وبياناتك عشان نسوي لك جدول جديد");return;}}
   drawProg();fullOpen("#progM");}
 function boughtProducts(){const ids=new Set(ME.orders.filter(o=>o.status!=="cancel").flatMap(o=>(o.items||[]).map(i=>i.id)));return D.products.filter(p=>ids.has(p.id));}
 function drawProg(msg){const t=PSPlan.calc(FIT),W=PSPlan.workout(FIT),C=PSPlan.cardio(FIT),bp=boughtProducts();
@@ -2071,7 +2085,7 @@ function drawProg(msg){const t=PSPlan.calc(FIT),W=PSPlan.workout(FIT),C=PSPlan.c
        <button class="btn red" id="ckSend">قيّم تقدمي</button><div class="aerr" id="ckErr"></div></div>`
      :`<div class="unlock"><b>📅 متابعتك الجاية: ${PSU.date(next)}</b><p style="color:var(--mut);font-size:.88rem">التزم بالبرنامج لين ذاك اليوم. الوزن يتذبذب يوميًا، عشان كذا نقيّم كل ٣ أسابيع إلى شهر.</p></div>`}
      ${ck.length?`<div class="day"><h4>سجلّك</h4><table>${[...ck].reverse().map(c=>`<tr><td>${PSU.date(c.created_at)}</td><td class="n">${arN(c.weight)} كجم</td><td style="color:var(--mut)">${c.waist?`خصر ${arN(c.waist)}`:""}</td></tr>`).join("")}</table></div>`:""}`;}
-  $("#progBox").innerHTML=`<div class="fhd"><div><h3 class="cairo">📋 برنامجك المجاني</h3><small style="color:var(--mut)">${esc(PSPlan.GOAL[FIT.goal].name)} • ${arN(t.kcal)} سعرة • ${arN(t.protein)} جم بروتين</small></div><button class="x" data-fclose>×</button></div>
+  $("#progBox").innerHTML=`<div class="fhd"><div><h3 class="cairo">📋 برنامجك المجاني</h3><small style="color:var(--mut)">${esc(PSPlan.GOAL[FIT.goal].name)} • ${arN(t.kcal)} سعرة • ${arN(t.protein)} جم بروتين</small><small style="display:block;color:var(--cy)">برنامجك شغال لين ${PSU.date(planEnds().toISOString())} ويتجدد مع كل طلب</small></div><button class="x" data-fclose>×</button></div>
    <div class="ptabs">${tabs.map((x,i)=>`<button data-pt="${i}" class="${i===PT?"on":""}">${x}</button>`).join("")}</div>${body}
    <div class="fnav noprint"><button class="btn ghost" data-calc>عدّل بياناتي</button><button class="btn ghost" onclick="window.print()">🖨️ اطبع / PDF</button></div>
    <p class="disc">إرشادات عامة حسب الشروط اللي وافقت عليها، وليست بديلًا عن الطبيب أو المدرب المختص.</p>`;
