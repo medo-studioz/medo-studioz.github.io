@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لادور للعطورات الفرنسية | LA D'OR</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="لادور للعطورات الفرنسية">
+<meta property="og:image" content="https://cdn.salla.sa/zqwPb/Q8A15PzSy9M9ZXhheMEJkJ6ANKBGcN10df3iFQk0.jpg">
+<meta name="description" content="لادور للعطورات الفرنسية — عطور عالمية فاخرة">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--noir:#0d0b08;--noir2:#16130e;--ivory:#f6f1e7;--ivory2:#efe7d7;--gold:#c9a24a;--gold2:#e6c77a;--deep:#785800;--ink:#2a241a;--muted:#8b8172}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;background:var(--noir);color:var(--ivory);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.serif{font-family:'Cormorant Garamond',serif}
+h1,h2,h3{font-family:'El Messiri',serif;font-weight:600}
+/* loader */
+#loader{position:fixed;inset:0;background:var(--noir);z-index:100;display:grid;place-items:center;transition:opacity .9s ease,visibility .9s}
+#loader.done{opacity:0;visibility:hidden}
+.ld{display:flex;flex-direction:column;align-items:center;gap:14px}
+.ld .word{font-family:'Cormorant Garamond',serif;font-size:clamp(42px,8vw,84px);letter-spacing:.18em;color:var(--ivory);direction:ltr;display:flex}
+.ld .word span{opacity:0;transform:translateY(30px);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
+.ld .word span.g{color:var(--gold)}
+.ld .line{width:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:ln 1.4s .5s ease forwards}
+.ld small{letter-spacing:.4em;color:var(--muted);font-size:12px;opacity:0;animation:fd 1s 1s forwards}
+@keyframes up{to{opacity:1;transform:none}}@keyframes ln{to{width:260px}}@keyframes fd{to{opacity:1}}
+/* nav */
+nav{position:fixed;top:0;inset-inline:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 5vw;transition:.4s}
+nav.s{background:rgba(13,11,8,.82);backdrop-filter:blur(14px);padding:12px 5vw;border-bottom:1px solid rgba(201,162,74,.15)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;letter-spacing:.18em;direction:ltr}
+.logo b{color:var(--gold);font-weight:600}
+nav ul{display:flex;gap:30px;list-style:none;font-size:15px}
+nav ul a{opacity:.8;transition:.3s;position:relative}
+nav ul a:hover{opacity:1;color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:40px;font-weight:500;font-size:15px;cursor:pointer;border:0;font-family:inherit;transition:.35s}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold) 50%,var(--deep));color:#1a1408;box-shadow:0 10px 30px -10px rgba(201,162,74,.6)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 40px -10px rgba(201,162,74,.8)}
+.btn-line{border:1px solid rgba(246,241,231,.35);color:var(--ivory);background:transparent}
+.btn-line:hover{border-color:var(--gold);color:var(--gold2)}
+@media(max-width:860px){nav ul{display:none}}
+/* hero */
+.hero{position:relative;min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;padding:120px 6vw 60px;overflow:hidden}
+#mist{position:absolute;inset:0;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(120,88,0,.28),transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(201,162,74,.12),transparent 50%);pointer-events:none}
+.hero-txt{position:relative;z-index:2}
+.eyebrow{color:var(--gold);letter-spacing:.35em;font-size:13px;font-family:'Cormorant Garamond',serif;direction:ltr;text-align:right;margin-bottom:22px}
+.hero h1{font-size:clamp(44px,6.6vw,96px);line-height:1.15;margin-bottom:22px}
+.hero h1 .gt{background:linear-gradient(120deg,var(--gold2),var(--gold) 40%,#fff3cf 55%,var(--gold) 70%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}
+@keyframes sh{to{background-position:220% center}}
+.hero p{font-size:18px;line-height:1.9;color:#cfc6b4;max-width:520px;margin-bottom:34px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.reveal-l>*{opacity:0;transform:translateY(40px)}
+.go .reveal-l>*{animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+.go .reveal-l>*:nth-child(2){animation-delay:.12s}.go .reveal-l>*:nth-child(3){animation-delay:.24s}.go .reveal-l>*:nth-child(4){animation-delay:.36s}
+.stage{position:relative;z-index:2;display:grid;place-items:center;perspective:1200px;height:min(70vh,620px)}
+.orb{position:absolute;width:min(78%,480px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fffaf0,var(--ivory2) 55%,#d9c9a6);box-shadow:0 0 0 1px rgba(201,162,74,.3),0 0 120px rgba(201,162,74,.25),inset 0 -30px 80px rgba(120,88,0,.18)}
+.ring{position:absolute;width:min(92%,570px);aspect-ratio:1;border-radius:50%;border:1px dashed rgba(201,162,74,.35);animation:spin 40s linear infinite}
+.ring::before{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 18px var(--gold)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bottle{position:relative;width:min(56%,340px);transform-style:preserve-3d;transition:transform .2s ease-out;mix-blend-mode:multiply;animation:float 6s ease-in-out infinite}
+.bottle img{width:100%;border-radius:50%}
+@keyframes float{50%{translate:0 -16px}}
+.hero-swap{position:absolute;bottom:4%;z-index:3;display:flex;gap:10px}
+.hero-swap button{width:54px;height:54px;border-radius:50%;border:1px solid rgba(201,162,74,.35);background:var(--ivory);overflow:hidden;cursor:pointer;opacity:.55;transition:.3s;padding:4px}
+.hero-swap button img{mix-blend-mode:multiply;border-radius:50%}
+.hero-swap button.on,.hero-swap button:hover{opacity:1;transform:translateY(-3px);border-color:var(--gold)}
+.hero-name{position:absolute;top:8%;z-index:3;font-family:'El Messiri';background:rgba(13,11,8,.75);border:1px solid rgba(201,162,74,.3);padding:8px 18px;border-radius:30px;font-size:14px;backdrop-filter:blur(6px);transition:.4s}
+.scroll-hint{position:absolute;bottom:22px;left:50%;translate:-50% 0;z-index:3;font-size:11px;letter-spacing:.3em;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-hint i{width:1px;height:40px;background:linear-gradient(var(--gold),transparent);animation:dr 2s infinite}
+@keyframes dr{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;text-align:center;padding-top:110px}.hero p{margin-inline:auto}.hero .cta{justify-content:center}.eyebrow{text-align:center}.stage{height:420px;order:-1}}
+/* marquee */
+.marq{background:var(--gold);color:#1a1408;overflow:hidden;padding:18px 0;border-block:1px solid var(--deep)}
+.marq .tr{display:flex;gap:60px;width:max-content;animation:mq 30s linear infinite;font-family:'Cormorant Garamond',serif;font-size:26px;letter-spacing:.12em;direction:ltr;font-weight:600}
+.marq span::after{content:"✦";margin-left:60px;font-size:14px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:110px 6vw;position:relative}
+.sh{text-align:center;margin-bottom:56px}
+.sh .eyebrow{text-align:center;margin-bottom:12px}
+.sh h2{font-size:clamp(32px,4.2vw,56px)}
+.sh p{color:var(--muted);margin-top:12px;font-size:17px}
+.light{background:var(--ivory);color:var(--ink)}
+.light .sh p{color:#7a6f5c}
+/* featured */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.fc{position:relative;border-radius:26px;background:linear-gradient(180deg,#fff,var(--ivory2));padding:26px;overflow:hidden;transition:.5s cubic-bezier(.2,.8,.2,1);border:1px solid rgba(120,88,0,.12)}
+.fc:hover{transform:translateY(-10px);box-shadow:0 30px 60px -25px rgba(120,88,0,.45)}
+.fc .im{aspect-ratio:1;display:grid;place-items:center}
+.fc img{mix-blend-mode:multiply;width:82%;transition:.7s}
+.fc:hover img{transform:scale(1.08) rotate(-3deg)}
+.fc .tag{position:absolute;top:20px;right:20px;background:var(--noir);color:var(--gold2);font-size:12px;padding:6px 12px;border-radius:20px}
+.fc h3{font-size:20px;margin:10px 0 6px;color:var(--ink)}
+.fc .pr{font-size:22px;color:var(--deep);font-weight:700}
+.fc .pr small{font-size:13px;font-weight:400}
+@media(max-width:900px){.feat{grid-template-columns:1fr 1fr}}@media(max-width:560px){.feat{grid-template-columns:1fr}}
+/* shop */
+.tools{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:36px}
+.tabs{display:flex;gap:8px;background:var(--noir2);padding:6px;border-radius:40px;border:1px solid rgba(201,162,74,.18)}
+.tabs button{border:0;background:none;color:#bdb3a0;padding:10px 22px;border-radius:30px;font-family:inherit;font-size:15px;cursor:pointer;transition:.3s}
+.tabs button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1408;font-weight:700}
+.srch{display:flex;gap:10px}
+.srch input,.srch select{background:var(--noir2);border:1px solid rgba(201,162,74,.2);color:var(--ivory);padding:12px 18px;border-radius:30px;font-family:inherit;font-size:15px;outline:none;min-width:200px}
+.srch input:focus{border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.card{background:var(--noir2);border:1px solid rgba(201,162,74,.12);border-radius:22px;overflow:hidden;transition:.45s cubic-bezier(.2,.8,.2,1);opacity:0;transform:translateY(30px)}
+.card.in{opacity:1;transform:none}
+.card:hover{border-color:rgba(201,162,74,.5);transform:translateY(-8px);box-shadow:0 25px 50px -25px rgba(201,162,74,.4)}
+.card .im{background:radial-gradient(circle at 50% 40%,#fff,var(--ivory2));aspect-ratio:1;display:grid;place-items:center;position:relative;overflow:hidden}
+.card .im img{width:86%;mix-blend-mode:multiply;transition:.6s}
+.card:hover .im img{transform:scale(1.07)}
+.card .g{position:absolute;top:12px;right:12px;font-size:11px;background:rgba(13,11,8,.85);color:var(--gold2);padding:4px 10px;border-radius:12px}
+.card .bd{padding:16px 18px 18px}
+.card h3{font-family:'Tajawal';font-weight:500;font-size:15px;line-height:1.6;min-height:48px;color:#efe6d4}
+.card .row{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.card .pr{color:var(--gold2);font-weight:700;font-size:19px}
+.card .pr small{font-size:12px;color:var(--muted);font-weight:400}
+.buy{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));display:grid;place-items:center;color:#1a1408;transition:.3s}
+.buy:hover{transform:scale(1.1) rotate(-8deg)}
+.empty{text-align:center;color:var(--muted);padding:40px;display:none}
+/* quiz */
+.quiz{max-width:860px;margin:auto;background:linear-gradient(145deg,#1b1711,#0f0d09);border:1px solid rgba(201,162,74,.25);border-radius:32px;padding:50px;text-align:center;position:relative;overflow:hidden}
+.quiz::before{content:"";position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(rgba(201,162,74,.18),transparent 70%);top:-200px;left:-120px}
+.qstep{display:none;position:relative}.qstep.on{display:block;animation:up .6s forwards}
+.qstep h3{font-size:30px;margin-bottom:28px}
+.opts{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.opts button{background:transparent;border:1px solid rgba(201,162,74,.35);color:var(--ivory);padding:16px 30px;border-radius:18px;font-family:inherit;font-size:17px;cursor:pointer;transition:.3s;min-width:150px}
+.opts button:hover{background:rgba(201,162,74,.12);border-color:var(--gold);transform:translateY(-3px)}
+.qres{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:26px 0}
+.qres a{background:var(--ivory);border-radius:20px;padding:14px;color:var(--ink);transition:.3s}
+.qres a:hover{transform:translateY(-6px)}
+.qres img{mix-blend-mode:multiply;aspect-ratio:1;object-fit:contain;width:100%}
+.qres b{display:block;font-size:14px;margin-top:6px;line-height:1.5}
+.qres span{color:var(--deep);font-weight:700}
+@media(max-width:640px){.quiz{padding:34px 20px}.qres{grid-template-columns:1fr 1fr}}
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.story h2{font-size:clamp(34px,4vw,54px);line-height:1.35}
+.big-q{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(26px,3vw,38px);color:var(--deep);direction:ltr;text-align:right;margin-bottom:16px}
+.story p{line-height:2;font-size:17px;color:#5b5243;margin-top:18px}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pl{background:#fff;border:1px solid rgba(120,88,0,.15);border-radius:22px;padding:28px 24px;transition:.4s}
+.pl:hover{transform:translateY(-6px);box-shadow:0 20px 40px -20px rgba(120,88,0,.4)}
+.pl .ic{width:52px;height:52px;border-radius:16px;background:var(--noir);color:var(--gold2);display:grid;place-items:center;margin-bottom:16px;font-size:22px}
+.pl h3{font-size:20px;color:var(--ink);margin-bottom:6px}
+.pl p{margin:0;font-size:15px;line-height:1.8}
+@media(max-width:900px){.story{grid-template-columns:1fr}}
+.rv{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+/* contact */
+.contact{text-align:center;background:radial-gradient(ellipse at center,rgba(120,88,0,.35),transparent 65%),var(--noir)}
+.contact h2{font-size:clamp(34px,5vw,64px);margin-bottom:18px}
+.contact p{color:#cfc6b4;font-size:18px;margin-bottom:34px}
+footer{padding:40px 6vw;border-top:1px solid rgba(201,162,74,.15);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;color:var(--muted);font-size:14px;align-items:center}
+.wa{position:fixed;bottom:24px;left:24px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.45);animation:pulse 2.5s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.cursor{position:fixed;width:28px;height:28px;border:1px solid var(--gold);border-radius:50%;pointer-events:none;z-index:99;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s;mix-blend-mode:difference}
+.cursor.big{width:64px;height:64px;background:rgba(201,162,74,.2)}
+@media(hover:none){.cursor{display:none}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="ld"><div class="word"><span style="animation-delay:.05s">L</span><span style="animation-delay:.12s">A</span><span style="animation-delay:.19s">&nbsp;</span><span style="animation-delay:.26s">D</span><span class="g" style="animation-delay:.33s">'</span><span style="animation-delay:.4s">O</span><span style="animation-delay:.47s">R</span></div><div class="line"></div><small>PARFUMS FRANÇAIS</small></div></div>
+<div class="cursor" id="cur"></div>
+
+<nav id="nav">
+  <a href="#" class="logo">LA D<b>'</b>OR</a>
+  <ul><li><a href="#picks">مختاراتنا</a></li><li><a href="#shop">المتجر</a></li><li><a href="#quiz">اكتشف عطرك</a></li><li><a href="#story">عن لادور</a></li></ul>
+  <a class="btn btn-gold" href="#shop">تسوّق الآن</a>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="mist"></canvas>
+  <div class="hero-txt reveal-l">
+    <div class="eyebrow">LA D'OR · PARFUMS FRANÇAIS</div>
+    <h1>عطرك <span class="gt">توقيعك</span><br>اللي ما يُنسى</h1>
+    <p>لادور للعطورات الفرنسية — تشكيلة مختارة من أفخم دور العطور العالمية: شانيل، ديور، إيف سان لوران، أرماني، غوتشي، مانسيرا وغيرها.</p>
+    <div class="cta"><a class="btn btn-gold" href="#shop">تصفّح العطور ←</a><a class="btn btn-line" href="#quiz">ساعدني أختار</a></div>
+  </div>
+  <div class="stage">
+    <div class="ring"></div><div class="orb"></div>
+    <div class="hero-name" id="hname"></div>
+    <div class="bottle" id="bottle"><img id="bimg" alt=""></div>
+    <div class="hero-swap" id="hswap"></div>
+  </div>
+  <div class="scroll-hint">SCROLL<i></i></div>
+</header>
+
+<div class="marq"><div class="tr" id="mq"></div></div>
+
+<section class="light" id="picks">
+  <div class="sh rv"><div class="eyebrow">SIGNATURE SELECTION</div><h2>مختارات لادور</h2><p>أكثر العطور فخامة في تشكيلتنا</p></div>
+  <div class="feat" id="feat"></div>
+</section>
+
+<section id="shop">
+  <div class="sh rv"><div class="eyebrow">THE COLLECTION</div><h2>كل العطور</h2><p>اختر عطرك واطلبه مباشرة من متجرنا في سلة</p></div>
+  <div class="tools rv">
+    <div class="tabs" id="tabs"><button class="on" data-g="all">الكل</button><button data-g="w">نسائي</button><button data-g="m">رجالي</button><button data-g="u">للجنسين</button></div>
+    <div class="srch"><input id="q" placeholder="ابحث عن عطر..."><select id="sort"><option value="">الترتيب</option><option value="lo">السعر: من الأقل</option><option value="hi">السعر: من الأعلى</option></select></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">ما لقينا عطر بهذا الاسم</div>
+</section>
+
+<section id="quiz">
+  <div class="quiz rv">
+    <div class="qstep on" data-s="1"><div class="eyebrow" style="text-align:center">FIND YOUR SCENT</div><h3>العطر لمين؟</h3><div class="opts"><button data-a="w">لها</button><button data-a="m">له</button><button data-a="u">للجميع</button></div></div>
+    <div class="qstep" data-s="2"><h3>كم ميزانيتك؟</h3><div class="opts"><button data-b="0-300">أقل من ٣٠٠ ر.س</button><button data-b="300-500">٣٠٠ – ٥٠٠ ر.س</button><button data-b="500-9999">فوق ٥٠٠ ر.س</button></div></div>
+    <div class="qstep" data-s="3"><h3>رشّحنا لك هذي ✨</h3><div class="qres" id="qres"></div><button class="btn btn-line" id="again">جرّب مرة ثانية</button></div>
+  </div>
+</section>
+
+<section class="light" id="story">
+  <div class="story">
+    <div class="rv">
+      <div class="big-q">« L'élégance en flacon »</div>
+      <h2>الأناقة… في زجاجة</h2>
+      <p>في لادور نؤمن إن العطر مو مجرد رائحة؛ هو حضورك قبل ما توصل، وذكراك بعد ما تمشي. جمعنا لك أرقى العطور الفرنسية والعالمية في مكان واحد، بأسعار تستاهل.</p>
+      <a class="btn btn-gold" href="#shop" style="margin-top:28px">ابدأ التسوق</a>
+    </div>
+    <div class="pillars">
+      <div class="pl rv"><div class="ic">✦</div><h3>ماركات عالمية</h3><p>شانيل، ديور، أرماني، إيف سان لوران وغيرها</p></div>
+      <div class="pl rv"><div class="ic">♛</div><h3>تشكيلة فاخرة</h3><p>عطور نسائية ورجالية وللجنسين</p></div>
+      <div class="pl rv"><div class="ic">⚜</div><h3>طلب سهل</h3><p>تختار هنا، وتكمل الدفع بأمان في سلة</p></div>
+      <div class="pl rv"><div class="ic">✉</div><h3>نخدمك على الواتساب</h3><p>محتار؟ كلمنا ونساعدك تختار</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="rv"><div class="eyebrow" style="text-align:center">CONTACT</div><h2>محتار بين عطرين؟</h2><p>راسلنا على الواتساب ونساعدك تختار العطر المناسب لك</p>
+  <a class="btn btn-gold" href="https://wa.me/966592924819" target="_blank">تواصل معنا على واتساب</a></div>
+</section>
+
+<footer><a href="#" class="logo" style="font-size:22px">LA D<b>'</b>OR</a><span>© لادور للعطورات الفرنسية</span><span>نسخة تجريبية — تصميم ميدو ستوديو</span></footer>
+<a class="wa" href="https://wa.me/966592924819" target="_blank" aria-label="واتساب"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.5-.5.3-.5v-.5c0-.1-.7-1.6-.9-2.2s-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c.7.3 1.3.5 1.7.6a4.2 4.2 0 0 0 1.9.1 3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3M12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6m8.4-18.2A11.8 11.8 0 0 0 1.8 17.7L.1 24l6.4-1.7a11.8 11.8 0 0 0 5.6 1.4A11.8 11.8 0 0 0 20.4 3.6"/></svg></a>
+
+<script>
+const P=[{"n": "بوشرون كواتر الرجالي 100 مل", "p": "313", "i": "https://cdn.salla.sa/zqwPb/3NTFhhrBxJwNZeb1t4e8FD0ul9HAhSG0Rn2bo6L6.jpg", "u": "https://salla.sa/ladwr/x/p394017654", "g": "m"}, {"n": "عطر ارورا اودي برفيوم 80 مل", "p": "534", "i": "https://cdn.salla.sa/zqwPb/4UCvlnSErSVPD3cvZCjsfOqBxDaP316HqlacZ7tK.jpg", "u": "https://salla.sa/ladwr/x/p1042597265", "g": "w"}, {"n": "فلفت جولد 100 مل", "p": "345.5", "i": "https://cdn.salla.sa/zqwPb/Dson0kUfQJeZag4qctzDPW4NzvqNyxEjcun3sJOe.jpg", "u": "https://salla.sa/ladwr/x/p1189540858", "g": "u"}, {"n": "مون باريس ايف سان لوران 90 مل", "p": "495", "i": "https://cdn.salla.sa/zqwPb/5CajyfAhTqG0m7Q1y6dxirTuyexBBPoelMGr9R63.jpg", "u": "https://salla.sa/ladwr/-/p1853708181", "g": "w"}, {"n": "بوتشيني برستيج بابليون فلور 100", "p": "508", "i": "https://cdn.salla.sa/zqwPb/r8STHP6Fx2S0Bp5qgB1tyuosWYhWx3YbkPxhRVNI.jpg", "u": "https://salla.sa/ladwr/-/p1336054686", "g": "w"}, {"n": "شانيل بلاتينيوم 100 مل", "p": "562.6", "i": "https://cdn.salla.sa/zqwPb/52t85pdc6G7o55ssTIGieExXtcFHpdPM0opb5F5U.jpg", "u": "https://salla.sa/ladwr/-/p1271712195", "g": "m"}, {"n": "شانيل غابرييل ايسنس او دي بارفيوم 100 مل", "p": "781", "i": "https://cdn.salla.sa/zqwPb/Q8A15PzSy9M9ZXhheMEJkJ6ANKBGcN10df3iFQk0.jpg", "u": "https://salla.sa/ladwr/-/p567284327", "g": "w"}, {"n": "مونت بلانك سجنتشر النسائي", "p": "285.7", "i": "https://cdn.salla.sa/zqwPb/MoxHCENN3iNsgK75zihqLKyb10YXl9G4Yr3MYTtY.jpg", "u": "https://salla.sa/ladwr/x/p515166678", "g": "w"}, {"n": "عطر كلوب اودي تواليت رجالي 105 مل", "p": "222", "i": "https://cdn.salla.sa/zqwPb/TU0TGRSUzEX89K7kndR4HSwuz6UZyB0Pp1Eh6rWX.jpg", "u": "https://salla.sa/ladwr/x/p856270962", "g": "m"}, {"n": "دلسي اند قابانا دلسي روز اكسيليا اودي بارفيوم", "p": "353.3", "i": "https://cdn.salla.sa/zqwPb/5Kx4f18Kog7m5mxvWevRiJPZNxGGZ278yYnO14Kx.jpg", "u": "https://salla.sa/ladwr/x/p756703648", "g": "w"}, {"n": "دولسي قابانا اودي بارفيوم 100 مل", "p": "383.2", "i": "https://cdn.salla.sa/zqwPb/dAXS1sgAcXd7eqtG5xW6XVEM7nrC5b3TubowaWM5.jpg", "u": "https://salla.sa/ladwr/x/p1177111388", "g": "w"}, {"n": "بلغاري سبلندد ايريس دور 50 مل", "p": "313", "i": "https://cdn.salla.sa/zqwPb/LaJcdzd6RbCuAPHlcgPbepRohXoHP8bAbJ0RrIqV.jpg", "u": "https://salla.sa/ladwr/x/p1416668033", "g": "w"}, {"n": "بوتشيني Lovely Night 100 مل", "p": "166", "i": "https://cdn.salla.sa/zqwPb/02xYXMpmW11q7lsHpki1Z2poWJbdq9Jwz8zeRryb.jpg", "u": "https://salla.sa/ladwr/x/p1969544238", "g": "w"}, {"n": "بردايس روبرتو كفالي 50 مل", "p": "222", "i": "https://cdn.salla.sa/zqwPb/Ssp8u34tRzrOJJzhVXLey640t1lxukkCaQr4l9AG.jpg", "u": "https://salla.sa/ladwr/x/p1931968300", "g": "w"}, {"n": "مانسيرا جولد عود 120 مل", "p": "391", "i": "https://cdn.salla.sa/zqwPb/Eea1nE3TRBKeCkfYynUs9Ai8DJSCG3eRw9uiXNOo.jpg", "u": "https://salla.sa/ladwr/x/p1919716103", "g": "u"}, {"n": "مس ديور بلومنج 100 مل", "p": "651", "i": "https://cdn.salla.sa/zqwPb/ul6SLT96IP7OlXOiI4bRjeZkimi6q8YJN4VtnMp7.jpg", "u": "https://salla.sa/ladwr/x/p404681678", "g": "w"}, {"n": "سمارت فور ايفر او دي بارفيوم 100 مل", "p": "99", "i": "https://cdn.salla.sa/zqwPb/bf3SryuTfXbZPY6ZAtj1AJCdm8yyAg7S1dHBTfRm.jpg", "u": "https://salla.sa/ladwr/x/p1069899144", "g": "u"}, {"n": "روبرتو كفالي برادايس ابسلو 75 مل", "p": "352", "i": "https://cdn.salla.sa/zqwPb/RhJ9hwhqTXBjEI4yBcpE0fEy9yVgZ6WCHt6ZAeYO.jpg", "u": "https://salla.sa/ladwr/x/p1432979352", "g": "w"}, {"n": "لورد اوف هيستوري ماستر بيس الكسير 80 مل", "p": "295", "i": "https://cdn.salla.sa/zqwPb/8653a9d0-36ce-46ec-bdba-576f03497b82-500x495.96231493943-9gt5IutFpIAkt0jAYOhd7kG6gFQYwjfJKY1pf3Vc.png", "u": "https://salla.sa/ladwr/x/p94461366", "g": "u"}, {"n": "لورد اوف هيستوري لوكي اكسترايت 80 مل", "p": "295", "i": "https://cdn.salla.sa/zqwPb/2fc9825a-f211-42c9-aaa4-34e7a2a776ae-500x496.6307277628-5P7nATEJvJwTzcqTeEGLgelhYNveBFbgDD6fpAJA.png", "u": "https://salla.sa/ladwr/x/p490137170", "g": "u"}, {"n": "بوتشيني باريس افينيو 100 مل", "p": "400", "i": "https://cdn.salla.sa/zqwPb/O8r2y2HGHbC0rUsJqmX4eZr5QWnAZsdRSdGcOBln.jpg", "u": "https://salla.sa/ladwr/x/p1445651255", "g": "w"}, {"n": "انجليس جوسي كوتور 75 مل", "p": "363.7", "i": "https://cdn.salla.sa/zqwPb/B0RjxPayJTdu8BLxzEGCb4IiFgsbhX23qQ4vvn5m.jpg", "u": "https://salla.sa/ladwr/-/p781514625", "g": "w"}, {"n": "ماريا كاري", "p": "159.6", "i": "https://cdn.salla.sa/zqwPb/IoJzouKRbetT1IvFDYz4dCVwhkl3EWVCzhcbqGaM.jpg", "u": "https://salla.sa/ladwr/-/p905031819", "g": "w"}, {"n": "كوكو فانيلا 120 مل", "p": "365", "i": "https://cdn.salla.sa/zqwPb/XbFfZIiq5OJOmnBvXIu472z5RXQA7o1rPOYf27Aq.jpg", "u": "https://salla.sa/ladwr/-/p1251449426", "g": "u"}, {"n": "ايلي صعب لي باريس 90 مل", "p": "391", "i": "https://cdn.salla.sa/zqwPb/ZPhbkf5WBzC9GlLmDNNh1SKz3YEiJUslpSEUN4CI.jpg", "u": "https://salla.sa/ladwr/x/p990483427", "g": "w"}, {"n": "كارتير ديكلريشن اسنس اودي تواليت", "p": "580", "i": "https://cdn.salla.sa/zqwPb/vCqcL0XyWDsuIt3hX8jQeJuWxUpVC02Xbcj04nDr.jpg", "u": "https://salla.sa/ladwr/x/p268001932", "g": "m"}, {"n": "الور شانيل اسنس اودي برفيوم 100 مل", "p": "861.6", "i": "https://cdn.salla.sa/zqwPb/wOjJwYUinygfUjmCupPzPaBvnXAcDJ7MoJ1cxvKF.jpg", "u": "https://salla.sa/ladwr/x/p1028053194", "g": "w"}, {"n": "جورجيو ارماني سي انتنس 100 مل", "p": "573", "i": "https://cdn.salla.sa/zqwPb/vciKJ1M03mxIMLHgaB7MNW9hwbsshOfn9tR6E0LN.jpg", "u": "https://salla.sa/ladwr/x/p1920279046", "g": "w"}, {"n": "ليدان اودي بارفيوم 100 مل", "p": "222", "i": "https://cdn.salla.sa/zqwPb/tYO0Tddrvarfe1z2X8wYviYtrE1uitWILfMjOjMw.jpg", "u": "https://salla.sa/ladwr/x/p1029831899", "g": "u"}, {"n": "كوتش نيويورك فلورال 90 مل", "p": "274", "i": "https://cdn.salla.sa/zqwPb/5Ox2ptcT3nrtLSITdDdtQcKNeYZ8mwsAjBru5u9p.jpg", "u": "https://salla.sa/ladwr/x/p663489445", "g": "w"}, {"n": "غوتشي بلوم نسائي 100 مل", "p": "383.2", "i": "https://cdn.salla.sa/zqwPb/ptdoWFHrVV36dIvCsVocy6dkNExGR8jYNgqZrp1Y.jpg", "u": "https://salla.sa/ladwr/x/p111708387", "g": "w"}, {"n": "لاكوست الرجالي تواليت 100 مل", "p": "196", "i": "https://cdn.salla.sa/zqwPb/SKfrqepZNtojvJeyQiQgkqvRjbMLwXsdXAkejDJV.jpg", "u": "https://salla.sa/ladwr/x/p1455855369", "g": "m"}, {"n": "بولغاري مان بلاك 100 مل", "p": "287", "i": "https://cdn.salla.sa/zqwPb/xNVDeP2HjI7zLeRh4HWlgTNv6D3ME9Y17D47YyxC.jpg", "u": "https://salla.sa/ladwr/x/p1112940955", "g": "m"}, {"n": "واي ايف سان لوران اودي برفيوم 100 مل", "p": "612", "i": "https://cdn.salla.sa/zqwPb/wj3lwIFjgr6wOrK72TidDXv8RicgtgIZ7szAUctf.jpg", "u": "https://salla.sa/ladwr/x/p1718506562", "g": "m"}, {"n": "اسبلندد ياسمين نوير 100 مل", "p": "349", "i": "https://cdn.salla.sa/zqwPb/9HeLUnLKVb363wPQmGSFsLqFwANEhSVZ9SzYIsJm.jpg", "u": "https://salla.sa/ladwr/x/p525443840", "g": "w"}, {"n": "مانسيرا رد توباكو 120 مل", "p": "399", "i": "https://cdn.salla.sa/zqwPb/Yj8Gwo33EEpsjtGXlh61esf6QQe4WjHXfM3aQcYb.jpg", "u": "https://salla.sa/ladwr/x/p1692626843", "g": "u"}, {"n": "فرزاتشي برايت 50 مل", "p": "248", "i": "https://cdn.salla.sa/zqwPb/yKvYFLBKR8RErnZ6xCwmip2LgIJvbpdrmXiBPxDx.jpg", "u": "https://salla.sa/ladwr/x/p2063024422", "g": "w"}, {"n": "مونت بلانك ابلوم نسائي", "p": "315", "i": "https://cdn.salla.sa/zqwPb/sjhzMacW9ol6QW6dbrvWmWarfolCXkhWfFS5dxol.jpg", "u": "https://salla.sa/ladwr/x/p599851634", "g": "w"}, {"n": "اترنتي فور مان 100 مل", "p": "144", "i": "https://cdn.salla.sa/zqwPb/OKaDfQ1FM1tiIp0bE4jsFh2lAlkEPDRr8yjPX1ez.jpg", "u": "https://salla.sa/ladwr/x/p538659946", "g": "m"}, {"n": "فرزاتشي كريستال نوار 90 مل", "p": "391", "i": "https://cdn.salla.sa/zqwPb/3VyTkPAs4ihRtMPkxwKGdPm9xh2MUX4fd2T8I1uG.jpg", "u": "https://salla.sa/ladwr/x/p381041555", "g": "w"}, {"n": "واي ايف سان لوران لي برفيوم 100 مل", "p": "612", "i": "https://cdn.salla.sa/zqwPb/QZkndtHdW2wNAX7PG0U0U4rftpAQqaQZDZbqmLAl.jpg", "u": "https://salla.sa/ladwr/x/p1601140679", "g": "m"}, {"n": "اكوا جورجيو ارماني برفيوم بلاك 125 مل", "p": "573", "i": "https://cdn.salla.sa/zqwPb/KRwrCInDQICRGKpDB0wKsyMk9GT2YcPst2Mr6KbV.jpg", "u": "https://salla.sa/ladwr/x/p1371004436", "g": "m"}, {"n": "سي جورجيو ارماني اودي بارفيوم 100 مل", "p": "534", "i": "https://cdn.salla.sa/zqwPb/zTwfec0NAZidMz9URUGZM3u9VsRj95j0zXIvmLlT.jpg", "u": "https://salla.sa/ladwr/x/p371079288", "g": "w"}, {"n": "ايثنيك عود اودي بارفيوم 100 مل", "p": "443", "i": "https://cdn.salla.sa/zqwPb/sX9I9F1nN28udTNsPz468uW5IhSCxLyspJWt6hWd.jpg", "u": "https://salla.sa/ladwr/x/p621790794", "g": "u"}, {"n": "لاكوست لاهوم الرجالي تواليت", "p": "235", "i": "https://cdn.salla.sa/zqwPb/VZflVfsRItrFjkgVxv94exE6ofzl0qc7TZgqHkVO.jpg", "u": "https://salla.sa/ladwr/x/p1092795953", "g": "m"}, {"n": "بوتشيني برستيج ميموريا 100 مل", "p": "508", "i": "https://cdn.salla.sa/zqwPb/gcDNRnmAqE8AfD20DKNQJQC3c2ybgYbSmauwUyhv.jpg", "u": "https://salla.sa/ladwr/x/p1678201853", "g": "w"}, {"n": "كوتش نيويورك وايلد روز 90 مل", "p": "326", "i": "https://cdn.salla.sa/zqwPb/rkEaoRFIjZnMwiX6pJcM1zjg1dsr10B8I4LdGJ10.jpg", "u": "https://salla.sa/ladwr/x/p1630517974", "g": "w"}, {"n": "كورلوف ليدي او دي بارفيوم 88 مل", "p": "235", "i": "https://cdn.salla.sa/zqwPb/3OEw3XTOE1mTM2ZoWMekzIklX665XdKxSWEHNsRb.jpg", "u": "https://salla.sa/ladwr/x/p2006619316", "g": "w"}];
+const G={w:'نسائي',m:'رجالي',u:'للجنسين'};
+const fmt=p=>(+p).toLocaleString('ar-SA',{maximumFractionDigits:2});
+const arrow='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6 5 3H2"/></svg>';
+// loader
+addEventListener('load',()=>setTimeout(()=>{loader.classList.add('done');document.body.classList.add('go')},1700));
+setTimeout(()=>{loader.classList.add('done');document.body.classList.add('go')},3500);
+// nav
+addEventListener('scroll',()=>nav.classList.toggle('s',scrollY>40));
+// hero bottles
+const heroIdx=[6,15,3,40,14];let hi=0;
+const hs=document.getElementById('hswap');
+heroIdx.forEach((k,j)=>{const b=document.createElement('button');b.innerHTML=`<img src="${P[k].i}" alt="">`;b.onclick=()=>{hi=j;setHero()};hs.appendChild(b)});
+function setHero(){const p=P[heroIdx[hi]];const im=document.getElementById('bimg');im.style.opacity=0;setTimeout(()=>{im.src=p.i;im.style.opacity=1},250);im.style.transition='opacity .4s';hname.textContent=p.n+' — '+fmt(p.p)+' ر.س';[...hs.children].forEach((c,j)=>c.classList.toggle('on',j==hi))}
+setHero();setInterval(()=>{hi=(hi+1)%heroIdx.length;setHero()},4500);
+const st=document.querySelector('.stage');
+st.addEventListener('mousemove',e=>{const r=st.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;bottle.style.transform=`rotateY(${x*28}deg) rotateX(${-y*22}deg) translateZ(30px)`});
+st.addEventListener('mouseleave',()=>bottle.style.transform='');
+// mist particles
+const cv=document.getElementById('mist'),cx=cv.getContext('2d');let W,H,pts=[];
+function rs(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}rs();addEventListener('resize',rs);
+for(let i=0;i<90;i++)pts.push({x:Math.random(),y:Math.random(),r:Math.random()*2.2+.3,v:Math.random()*.0006+.0002,a:Math.random()*Math.PI*2});
+(function loop(){cx.clearRect(0,0,W,H);for(const p of pts){p.y-=p.v;p.a+=.01;if(p.y<-.02){p.y=1.02;p.x=Math.random()}const x=(p.x+Math.sin(p.a)*.01)*W,y=p.y*H;const g=cx.createRadialGradient(x,y,0,x,y,p.r*4);g.addColorStop(0,'rgba(230,199,122,.9)');g.addColorStop(1,'rgba(230,199,122,0)');cx.fillStyle=g;cx.beginPath();cx.arc(x,y,p.r*4,0,7);cx.fill()}requestAnimationFrame(loop)})();
+// marquee
+const brands=['CHANEL','DIOR','YVES SAINT LAURENT','GIORGIO ARMANI','GUCCI','BVLGARI','MANCERA','MONTBLANC','CARTIER','VERSACE','DOLCE & GABBANA','ELIE SAAB','LANCÔME','COACH'];
+mq.innerHTML=[...brands,...brands].map(b=>`<span>${b}</span>`).join('');
+// featured
+const featI=[26,6,15,33,25,41];
+feat.innerHTML=featI.map((k,j)=>{const p=P[k];return `<a class="fc rv" href="${p.u}" target="_blank" style="transition-delay:${j*.08}s"><span class="tag">${G[p.g]}</span><div class="im"><img src="${p.i}" alt="${p.n}" loading="lazy"></div><h3>${p.n}</h3><div class="pr">${fmt(p.p)} <small>ر.س</small></div></a>`}).join('');
+// shop
+let gsel='all';
+function render(){const q=document.getElementById('q').value.trim();let L=P.filter(p=>(gsel=='all'||p.g==gsel)&&(!q||p.n.includes(q)));
+const s=sort.value;if(s=='lo')L.sort((a,b)=>a.p-b.p);if(s=='hi')L.sort((a,b)=>b.p-a.p);
+grid.innerHTML=L.map(p=>`<div class="card"><a class="im" href="${p.u}" target="_blank"><span class="g">${G[p.g]}</span><img src="${p.i}" alt="${p.n}" loading="lazy"></a><div class="bd"><h3>${p.n}</h3><div class="row"><div class="pr">${fmt(p.p)} <small>ر.س</small></div><a class="buy" href="${p.u}" target="_blank" title="اطلب من سلة">${arrow}</a></div></div></div>`).join('');
+empty.style.display=L.length?'none':'block';
+const cards=[...grid.children];cards.forEach((c,j)=>{c.style.transitionDelay=(j%8)*.05+'s';io.observe(c)})}
+tabs.onclick=e=>{const b=e.target.closest('button');if(!b)return;gsel=b.dataset.g;[...tabs.children].forEach(x=>x.classList.toggle('on',x==b));render()};
+q.oninput=render;sort.onchange=render;
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));render();
+// quiz
+let qa;const steps=[...document.querySelectorAll('.qstep')];const go=n=>steps.forEach(s=>s.classList.toggle('on',s.dataset.s==n));
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{qa=b.dataset.a;go(2)});
+document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const [lo,hi]=b.dataset.b.split('-').map(Number);
+let L=P.filter(p=>(qa=='u'?true:(p.g==qa||p.g=='u'))&&p.p>=lo&&p.p<hi);if(L.length<3)L=P.filter(p=>p.g==qa||p.g=='u');L=L.sort(()=>Math.random()-.5).slice(0,3);
+qres.innerHTML=L.map(p=>`<a href="${p.u}" target="_blank"><img src="${p.i}" alt=""><b>${p.n}</b><span>${fmt(p.p)} ر.س</span></a>`).join('');go(3)});
+again.onclick=()=>go(1);
+// cursor
+addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'});
+document.addEventListener('mouseover',e=>cur.classList.toggle('big',!!e.target.closest('a,button')));
+</script>
+</body></html>
