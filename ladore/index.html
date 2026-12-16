@@ -38,7 +38,7 @@ header.top{position:sticky;top:0;z-index:40;background:rgba(244,239,230,.88);bac
 .mark .w{font-family:'Cormorant Garamond',serif;font-size:32px;letter-spacing:.22em;font-weight:500}
 .mark .w i{color:var(--gold);font-style:normal}
 .mark small{display:block;font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:.55em;margin-top:5px;color:var(--soft)}
-.nav .end{display:flex;justify-content:flex-start;gap:14px;align-items:center}
+.nav .end{display:flex;justify-content:flex-end;gap:14px;align-items:center}
 .pill{border:1px solid var(--ink);border-radius:40px;padding:9px 20px;font-size:14px;transition:.35s;background:transparent;cursor:pointer;font-family:inherit;color:inherit}
 .pill:hover,.pill.dark{background:var(--ink);color:var(--paper)}
 .pill.dark:hover{background:var(--gold);border-color:var(--gold)}
@@ -73,8 +73,8 @@ header.top{position:sticky;top:0;z-index:40;background:rgba(244,239,230,.88);bac
 .smoke path{fill:none;stroke:var(--gold);stroke-width:1;stroke-linecap:round;opacity:.55;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 7s ease-in-out infinite}
 .smoke path:nth-child(2){animation-delay:1.6s;opacity:.35}.smoke path:nth-child(3){animation-delay:3.2s;opacity:.25}
 @keyframes draw{0%{stroke-dashoffset:900}55%{stroke-dashoffset:0}100%{stroke-dashoffset:-900}}
-.oval{position:absolute;z-index:3;bottom:10%;right:-4%;width:150px;height:96px;border-radius:50%;background:var(--paper);border:1px solid var(--ink);display:grid;place-items:center;text-align:center;font-size:12px;line-height:1.35;padding:10px;transform:rotate(-8deg);box-shadow:0 12px 30px -12px rgba(0,0,0,.25)}
-.oval b{display:block;font-family:'Amiri';font-size:15px;font-weight:400}
+.oval{position:absolute;z-index:3;bottom:10%;right:-4%;width:170px;height:108px;border-radius:50%;background:var(--paper);border:1px solid var(--ink);display:grid;place-items:center;text-align:center;font-size:12px;line-height:1.35;padding:10px;transform:rotate(-8deg);box-shadow:0 12px 30px -12px rgba(0,0,0,.25)}
+.oval b{display:block;font-family:'Amiri';font-size:16px;font-weight:400;line-height:1.25;margin:2px 0}
 .oval .lat{font-size:12px;color:var(--gold)}
 .dots{position:absolute;bottom:-34px;display:flex;gap:8px}
 .dots button{width:26px;height:2px;border:0;background:var(--line);cursor:pointer;transition:.4s}
@@ -248,7 +248,7 @@ const HI=[0,2,1,4,8];let h=0,front=$('hA'),back=$('hB');
 $('dots').innerHTML=HI.map((_,i)=>`<button aria-label="${i+1}"></button>`).join('');
 const db=[...$('dots').children];db.forEach((b,i)=>b.onclick=()=>{h=i;show()});
 function show(){const p=P[HI[h]];back.src=p.i;back.onload=()=>{back.classList.remove('out');front.classList.add('out');[front,back]=[back,front]};
- $('oval').innerHTML=`<div><span class="lat">N° 0${h+1}</span><b>${p.n.replace(/ \d+ ?مل.*$/,'')}</b>${ar(p.p)} ر.س</div>`;db.forEach((b,i)=>b.classList.toggle('on',i==h))}
+ $('oval').innerHTML=`<div><span class="lat">N° 0${h+1}</span><b>${p.n.replace(/\s*(او دي|اودي|اودو)\s*(بارفيوم|برفيوم|تواليت)/g,'').replace(/\s*\d+\s*مل.*$/,'').replace(/^عطر /,'')}</b>${ar(p.p)} ر.س</div>`;db.forEach((b,i)=>b.classList.toggle('on',i==h))}
 front.src=P[HI[0]].i;front.classList.remove('out');show();setInterval(()=>{h=(h+1)%HI.length;show()},5000);
 addEventListener('scroll',()=>{const y=scrollY;if(y<900)$('arch').style.transform=`translateY(${y*.08}px)`},{passive:true});
 
