@@ -44,7 +44,7 @@ header.top{position:sticky;top:0;z-index:40;background:rgba(244,239,230,.88);bac
 .pill.dark:hover{background:var(--gold);border-color:var(--gold)}
 @media(max-width:820px){.nav ul{display:none}.nav{grid-template-columns:auto 1fr;}.mark{text-align:right}.nav .end{justify-content:flex-end}.nav>:first-child{display:none}}
 </style>
-<div class="bar">لادور — <b>مقتنيات عطرية فرنسية</b> · اطلب عطرك بضغطة وحدة على الواتساب</div>
+<div class="bar">لادور — <b>مقتنيات عطرية فرنسية</b> · اطلب عطرك مباشرة من متجرنا</div>
 <header class="top"><div class="nav">
   <ul><li><a href="#collection">المجموعة</a></li><li><a href="#families">العائلات العطرية</a></li><li><a href="#finder">اكتشف عطرك</a></li></ul>
   <a class="mark" href="#"><span class="w">LA D<i>'</i>OR</span><small>PARFUMS · PARIS</small></a>
@@ -135,7 +135,7 @@ header.top{position:sticky;top:0;z-index:40;background:rgba(244,239,230,.88);bac
 .soon .ims span{width:58px;height:58px;border-radius:50%;background:var(--paper2) center/80% no-repeat;border:2px solid var(--paper);margin-inline-start:-16px;filter:blur(1.2px) grayscale(.3);background-blend-mode:multiply}
 </style>
 <section class="sec" id="collection">
-  <div class="head rv"><div><span class="k lat">La Collection</span><h2>مقتنيات لادور</h2></div><p>عطور مختارة بعناية من أشهر دور العطور. اضغط على أي عطر واطلبه مباشرة.</p><div class="arrows"><button id="nx" aria-label="التالي">→</button><button id="pv" aria-label="السابق">←</button></div></div>
+  <div class="head rv"><div><span class="k lat">La Collection</span><h2>مقتنيات لادور</h2></div><p>عطور مختارة بعناية من أشهر دور العطور. اضغط على أي عطر وكمّل طلبك في متجرنا.</p><div class="arrows"><button id="nx" aria-label="التالي">→</button><button id="pv" aria-label="السابق">←</button></div></div>
   <div class="rail" id="rail"></div>
   <div class="soon rv"><div style="display:flex;align-items:center;gap:20px"><span class="n" id="moreN">+٣٣</span><div><b>عطر إضافي في الطريق</b><div style="color:var(--soft)">نكمّل رفع بقية تشكيلة لادور قريباً</div></div></div><div class="ims" id="ims"></div></div>
 </section>
@@ -225,7 +225,7 @@ footer small{color:var(--soft);font-size:13px}
 <section class="sec" style="padding-bottom:40px">
   <div class="contact">
     <div class="rv"><h4>أصلية ومختارة</h4><p>عطور من دور عالمية: شانيل، ديور، كارتير، إيف سان لوران وغيرها.</p></div>
-    <div class="rv"><h4>طلب بضغطة</h4><p>اختر عطرك، وتوصلنا رسالتك على الواتساب وفيها اسم العطر.</p></div>
+    <div class="rv"><h4>دفع آمن</h4><p>اختر عطرك وكمّل الطلب والدفع بأمان في متجرنا على سلة.</p></div>
     <div class="rv"><h4>نساعدك تختار</h4><p>محتار؟ راسلنا على <a href="https://wa.me/966592924819" target="_blank" style="border-bottom:1px solid">0592924819</a></p></div>
   </div>
 </section>
@@ -257,7 +257,7 @@ const B=['CHANEL','DIOR','YVES SAINT LAURENT','CARTIER','GIORGIO ARMANI','GUCCI'
 $('rib').innerHTML=[...B,...B].map(b=>`<span>${b}</span>`).join('');
 
 /* collection */
-$('rail').innerHTML=P.map(p=>`<a class="pc" href="${wl(p)}" target="_blank"><div class="ph"><span class="fam">${FAM[p.fam][0]}</span><img src="${p.i}" alt="${p.n}" loading="lazy"><span class="q">اطلبه الآن</span></div><h3>${p.n}</h3><div class="pr"><span>${GN[p.g]}</span><b>${ar(p.p)} ر.س</b></div></a>`).join('');
+$('rail').innerHTML=P.map(p=>`<a class="pc" href="${p.u}" target="_blank"><div class="ph"><span class="fam">${FAM[p.fam][0]}</span><img src="${p.i}" alt="${p.n}" loading="lazy"><span class="q">اطلبه من المتجر</span></div><h3>${p.n}</h3><div class="pr"><span>${GN[p.g]}</span><b>${ar(p.p)} ر.س</b></div></a>`).join('');
 const rail=$('rail');const step=()=>rail.firstElementChild.offsetWidth+22;
 $('nx').onclick=()=>rail.scrollBy({left:-step(),behavior:'smooth'});$('pv').onclick=()=>rail.scrollBy({left:step(),behavior:'smooth'});
 $('moreN').textContent='+'+ar(MORE.length);
@@ -267,7 +267,7 @@ $('ims').innerHTML=MORE.slice(0,6).map(i=>`<span style="background-image:url('${
 $('fgrid').innerHTML=Object.entries(FAM).map(([k,f])=>`<button class="fi" data-f="${k}" style="--c:${f[3]}"><div><span class="lat">${f[1]}</span><h3>${f[0]}</h3><p>${f[2]}</p></div><div class="cnt"><span>${P.filter(p=>p.fam==k).length} عطور</span><span>←</span></div></button>`).join('');
 const fis=[...document.querySelectorAll('.fi')];
 fis.forEach(b=>b.onclick=()=>{fis.forEach(x=>x.classList.toggle('on',x==b));const L=P.filter(p=>p.fam==b.dataset.f);
- $('fres').innerHTML=L.map((p,i)=>`<a href="${wl(p)}" target="_blank" style="animation-delay:${i*.07}s"><img src="${p.i}" alt=""><span>${p.n}</span><small style="color:var(--gold)">${ar(p.p)} ر.س</small></a>`).join('')});
+ $('fres').innerHTML=L.map((p,i)=>`<a href="${p.u}" target="_blank" style="animation-delay:${i*.07}s"><img src="${p.i}" alt=""><span>${p.n}</span><small style="color:var(--gold)">${ar(p.p)} ر.س</small></a>`).join('')});
 
 fis[0].click();
 /* finder */
@@ -277,7 +277,7 @@ document.querySelectorAll('.ch button').forEach(b=>b.onclick=()=>{A[b.dataset.k]
  if(b.dataset.k=='b'){const[lo,hi]=A.b.split('-').map(Number);
   const sc=p=>(A.g=='u'||p.g==A.g||p.g=='u'?2:0)+(p.fam==A.f?3:0)+(p.p>=lo&&p.p<hi?2:0);
   const L=[...P].sort((a,b)=>sc(b)-sc(a)).slice(0,3);
-  $('rec').innerHTML=L.map(p=>`<a href="${wl(p)}" target="_blank"><img src="${p.i}" alt=""><span>${p.n}</span><small>${ar(p.p)} ر.س</small></a>`).join('');go(3)}
+  $('rec').innerHTML=L.map(p=>`<a href="${p.u}" target="_blank"><img src="${p.i}" alt=""><span>${p.n}</span><small>${ar(p.p)} ر.س</small></a>`).join('');go(3)}
  else go(+b.closest('.st').dataset.s+1)});
 $('redo').onclick=()=>go(0);
 
