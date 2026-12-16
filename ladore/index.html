@@ -269,6 +269,7 @@ const fis=[...document.querySelectorAll('.fi')];
 fis.forEach(b=>b.onclick=()=>{fis.forEach(x=>x.classList.toggle('on',x==b));const L=P.filter(p=>p.fam==b.dataset.f);
  $('fres').innerHTML=L.map((p,i)=>`<a href="${wl(p)}" target="_blank" style="animation-delay:${i*.07}s"><img src="${p.i}" alt=""><span>${p.n}</span><small style="color:var(--gold)">${ar(p.p)} ر.س</small></a>`).join('')});
 
+fis[0].click();
 /* finder */
 const A={};const sts=[...document.querySelectorAll('.st')];
 const go=n=>{sts.forEach(s=>s.classList.toggle('on',s.dataset.s==n));$('prog').style.width=Math.min(100,(n+1)*33.4)+'%'};
